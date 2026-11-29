@@ -211,7 +211,7 @@
       '• *Technical Notes:* ' + (message || 'Please provide quotation, lead time and engineering drawings.')
     ];
 
-    var url = 'https://wa.me/919741482809?text=' + encodeURIComponent(textLines.join('\n'));
+    var url = 'https://wa.me/918610777683?text=' + encodeURIComponent(textLines.join('\n'));
 
     if (feedback) {
       feedback.style.display = 'block';
