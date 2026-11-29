@@ -1,5 +1,5 @@
 # robots.txt — SAN Automation & Precision Engineering
-# https://yourdesignagency1-lab.github.io/manufacturing/
+# https://sanautomation.co.in/
 
 User-agent: *
 Allow: /
@@ -7,7 +7,7 @@ Disallow: /.git/
 Disallow: /.nojekyll
 
 # Sitemaps
-Sitemap: https://yourdesignagency1-lab.github.io/manufacturing/sitemap.xml
+Sitemap: https://sanautomation.co.in/sitemap.xml
 
 # Crawl-delay (optional, for courtesy to smaller bots)
 # Crawl-delay: 10

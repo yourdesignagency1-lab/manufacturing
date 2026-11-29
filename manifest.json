@@ -2,7 +2,7 @@
   "name": "SAN Automation & Precision Engineering",
   "short_name": "SAN Automation",
   "description": "Custom robotics, special purpose machines, CNC precision components & 24/7 industrial breakdown services in Bangalore.",
-  "start_url": "/manufacturing/",
+  "start_url": "/",
   "display": "standalone",
   "background_color": "#060B16",
   "theme_color": "#074C8A",
