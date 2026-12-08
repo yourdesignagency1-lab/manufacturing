@@ -1328,7 +1328,7 @@ img { display: block; max-width: 100%; height: auto; }
   100% { transform: scale(1.04); }
 }
 
-/* 2. 35,000 Sq.Ft Plant Crane Hook */
+/* 2. 4,000 Sq.Ft Plant Crane Hook */
 .ref-why-card:hover .anim-plant-hook {
   animation: hookHoist 1.2s ease-in-out infinite alternate;
 }
