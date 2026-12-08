@@ -112,6 +112,10 @@
 
     updateHeadSeo(name);
 
+    try {
+      window.dispatchEvent(new CustomEvent('san:routechange', { detail: { page: name } }));
+    } catch (e) {}
+
     // Trigger intelligent scroll animations for the newly active page
     setTimeout(function(){
       if (typeof initGlobalCardScrollAnimations === 'function') {
@@ -932,8 +936,8 @@
     }
 
     // Re-trigger smoothly when user navigates back to 'home' via SPA router
-    window.addEventListener('hashchange', function(){
-      var page = location.hash.replace('#', '') || 'home';
+    window.addEventListener('san:routechange', function(e){
+      var page = (e.detail && e.detail.page) || resolvePageFromLocation();
       if (page === 'home') {
         var rect = statsBand.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
@@ -1099,7 +1103,7 @@
     }
 
     // Re-check animation on page transitions
-    window.addEventListener('hashchange', function(){
+    window.addEventListener('san:routechange', function(){
       setTimeout(function(){
         var rect = card.getBoundingClientRect();
         if (rect.top < window.innerHeight * 0.95) {
@@ -1210,7 +1214,7 @@
             } else if (typeof navigateTo === 'function') {
               navigateTo(page);
             } else {
-              location.hash = '#' + page;
+              location.href = routePaths[page] || '/';
             }
             if (product && page === 'contact') {
               setTimeout(function(){
@@ -1321,7 +1325,7 @@
         } else if (typeof navigateTo === 'function') {
           navigateTo('contact');
         } else {
-          location.hash = '#contact';
+          location.href = '/contact/';
         }
         setTimeout(function(){
           var textarea = document.getElementById('rfq-msg') || document.getElementById('rfq-notes') || document.querySelector('textarea[name="message"], textarea[name="notes"]');
@@ -1574,11 +1578,11 @@
     });
   }
 
-  // Also re-apply when page tab changes (for single-page navigation)
-  window.addEventListener('hashchange', function(){
-    var hash = location.hash.replace('#', '') || 'home';
+  // Also re-apply when page route changes (for single-page navigation)
+  window.addEventListener('san:routechange', function(e){
+    var page = (e.detail && e.detail.page) || resolvePageFromLocation();
     setTimeout(function(){
-      initGlobalCardScrollAnimations(hash);
+      initGlobalCardScrollAnimations(page);
     }, 100);
   });
 
