@@ -15,9 +15,78 @@
     setTimeout(function(){ toast.classList.remove('show'); }, 3400);
   }
 
-  // SPA Route Switcher
+  // Clean Path-Based SPA Route Switcher (Search Console Friendly — Zero #home Fragments)
+  var validPages = ['home', 'about', 'products', 'services', 'projects', 'contact'];
+  var legalHashes = ['privacy', 'terms', 'cookies'];
+  var siteOrigin = 'https://sanautomation.co.in';
+  var routePaths = {
+    home: '/',
+    about: '/about/',
+    products: '/products/',
+    services: '/services/',
+    projects: '/projects/',
+    contact: '/contact/'
+  };
+  var routeMeta = {
+    home: {
+      title: 'SAN Automation & Precision Engineering Bangalore | Custom Robotics, SPM Machines & Industrial Automation',
+      description: 'SAN Automation & Precision Engineering — Bangalore\'s trusted manufacturer of custom robotics cells, special purpose machines (SPM), CNC precision components, industrial conveyors, cranes, trolleys, and 24/7 emergency breakdown services. CMM quality assured. 4,000 sq.ft Peenya plant. Founded by Navin G.'
+    },
+    about: {
+      title: 'About Us | SAN Automation & Precision Engineering Bangalore',
+      description: 'Founded by Navin G, SAN Automation & Precision Engineering delivers 15+ years of precision CNC machining, custom robotics, and turnkey automation from our 4,000 sq.ft Bangalore facility.'
+    },
+    products: {
+      title: 'Industrial Machinery & Automation Products (11 Lines) | SAN Automation',
+      description: 'Explore 11 industrial product lines engineered in Bangalore: Special Purpose Machines (SPM), robotic welding cells, conveyors, hydraulic presses, cranes, trolleys, fork lifters, jigs & fixtures.'
+    },
+    services: {
+      title: 'Industrial Engineering & 24/7 Breakdown Services (10 Lines) | SAN Automation',
+      description: 'Rapid 24/7 machine breakdown recovery, CNC spare parts manufacturing, machine reconditioning, AMC preventive maintenance, PLC panels, factory shifting, and reverse engineering in Bangalore.'
+    },
+    projects: {
+      title: 'Featured Industrial Implementations & Deliveries | SAN Automation',
+      description: 'Case studies and turnkey industrial deliveries by SAN Automation: robotic welding cells, automated warehouse conveyors, and emergency hydraulic press recovery across Bengaluru.'
+    },
+    contact: {
+      title: 'Contact & Request Technical Quote (RFQ) | SAN Automation Bangalore',
+      description: 'Request a 24-hour technical BOQ quote or 24/7 emergency breakdown dispatch from SAN Automation at Electronic City Phase 1, Bangalore. Call +91 86107 77683.'
+    }
+  };
+
+  function resolvePageFromLocation() {
+    var hashVal = (location.hash || '').replace('#', '').toLowerCase();
+    if (validPages.indexOf(hashVal) !== -1) {
+      return hashVal;
+    }
+    var path = (location.pathname || '/').replace(/\/index\.html$/i, '/').replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (!path || path === 'index.html') return 'home';
+    if (validPages.indexOf(path) !== -1) return path;
+    return 'home';
+  }
+
+  function updateHeadSeo(name) {
+    var meta = routeMeta[name] || routeMeta.home;
+    var canonicalUrl = siteOrigin + (routePaths[name] || '/');
+    document.title = meta.title;
+
+    var descEl = document.querySelector('meta[name="description"]');
+    if (descEl) descEl.setAttribute('content', meta.description);
+
+    var canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', canonicalUrl);
+
+    var ogUrlEl = document.querySelector('meta[property="og:url"]');
+    if (ogUrlEl) ogUrlEl.setAttribute('content', canonicalUrl);
+
+    var ogTitleEl = document.querySelector('meta[property="og:title"]');
+    if (ogTitleEl) ogTitleEl.setAttribute('content', meta.title);
+
+    var ogDescEl = document.querySelector('meta[property="og:description"]');
+    if (ogDescEl) ogDescEl.setAttribute('content', meta.description);
+  }
+
   function showPage(name, push) {
-    var validPages = ['home', 'about', 'products', 'services', 'projects', 'contact'];
     if (validPages.indexOf(name) === -1) name = 'home';
 
     document.querySelectorAll('.page').forEach(function(p){
@@ -33,20 +102,15 @@
       link.classList.toggle('active', link.getAttribute('data-page') === name);
     });
 
-    if (push !== false) {
-      history.pushState({ page: name }, '', '#' + name);
+    if (push !== false && location.protocol !== 'file:') {
+      var targetUrl = routePaths[name] || '/';
+      if (location.pathname !== targetUrl || location.hash) {
+        history.pushState({ page: name }, '', targetUrl);
+      }
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
-    var titles = {
-      home: 'SAN Automation & Precision Engineering | Industrial Products, Robotics & Precision Engineering',
-      about: 'About Us | SAN Automation & Precision Engineering Bengaluru',
-      products: 'Industrial Products Catalog (11 Lines) | SAN Automation',
-      services: 'Industrial Engineering & Rapid Breakdown Services (10 Lines) | SAN Automation',
-      projects: 'Field Implementations & Turnkey Deliveries | SAN Automation',
-      contact: 'Request Technical Quote & Consultation | SAN Automation'
-    };
-    document.title = titles[name] || titles.home;
+    updateHeadSeo(name);
 
     // Trigger intelligent scroll animations for the newly active page
     setTimeout(function(){
@@ -62,23 +126,28 @@
     }, 60);
   }
 
-  var legalHashes = ['privacy', 'terms', 'cookies'];
-  var initialHash = location.hash.replace('#', '') || 'home';
-  if (legalHashes.indexOf(initialHash) !== -1) {
-    showPage('home', false);
-  } else {
-    showPage(initialHash, false);
+  var initialHashVal = (location.hash || '').replace('#', '').toLowerCase();
+  var initialPage = resolvePageFromLocation();
+  if (location.protocol !== 'file:') {
+    var cleanInitPath = routePaths[initialPage] || '/';
+    // Upgrade legacy #home / #products or /index.html URLs cleanly without #home
+    if (validPages.indexOf(initialHashVal) !== -1 || /\/index\.html$/i.test(location.pathname) || location.pathname !== cleanInitPath) {
+      if (legalHashes.indexOf(initialHashVal) === -1) {
+        history.replaceState({ page: initialPage }, '', cleanInitPath);
+      }
+    }
   }
+  showPage(initialPage, false);
 
   window.addEventListener('popstate', function(e){
-    var hashVal = location.hash.replace('#', '');
+    var hashVal = (location.hash || '').replace('#', '').toLowerCase();
     if (legalHashes.indexOf(hashVal) !== -1) {
       if (typeof window.__openLegalModal === 'function') {
         window.__openLegalModal(hashVal);
       }
       return;
     }
-    var target = (e.state && e.state.page) || hashVal || 'home';
+    var target = (e.state && e.state.page) || resolvePageFromLocation();
     showPage(target, false);
   });
 
@@ -1744,7 +1813,7 @@
       document.body.style.overflow = '';
       var currentHash = location.hash.replace('#', '');
       if (currentHash === 'privacy' || currentHash === 'terms' || currentHash === 'cookies') {
-        history.replaceState({ page: 'home' }, '', '#home');
+        history.replaceState(history.state, '', location.pathname || '/');
       }
     }
 

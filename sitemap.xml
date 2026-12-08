@@ -5,7 +5,7 @@
   <!-- Home Page -->
   <url>
     <loc>https://sanautomation.co.in/</loc>
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -25,18 +25,18 @@
     </image:image>
   </url>
 
-  <!-- About Us Section -->
+  <!-- About Us Page -->
   <url>
-    <loc>https://sanautomation.co.in/#about</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://sanautomation.co.in/about/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
-  <!-- Products Section -->
+  <!-- Products Page -->
   <url>
-    <loc>https://sanautomation.co.in/#products</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://sanautomation.co.in/products/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -77,10 +77,10 @@
     </image:image>
   </url>
 
-  <!-- Services Section -->
+  <!-- Services Page -->
   <url>
-    <loc>https://sanautomation.co.in/#services</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://sanautomation.co.in/services/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -105,18 +105,18 @@
     </image:image>
   </url>
 
-  <!-- Projects Section -->
+  <!-- Projects Page -->
   <url>
-    <loc>https://sanautomation.co.in/#projects</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://sanautomation.co.in/projects/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
 
-  <!-- Contact & RFQ Section -->
+  <!-- Contact & RFQ Page -->
   <url>
-    <loc>https://sanautomation.co.in/#contact</loc>
-    <lastmod>2026-11-25</lastmod>
+    <loc>https://sanautomation.co.in/contact/</loc>
+    <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

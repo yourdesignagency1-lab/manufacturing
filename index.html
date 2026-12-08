@@ -42,9 +42,9 @@
 <meta name="twitter:image:alt" content="SAN Automation manufacturing facility — Peenya, Bangalore"/>
 
 <!-- Favicons -->
-<link href="assets/logo-transparent.png" rel="icon" type="image/png"/>
-<link href="assets/logo-transparent.png" rel="apple-touch-icon"/>
-<link rel="manifest" href="manifest.json"/>
+<link href="/assets/logo-transparent.png" rel="icon" type="image/png"/>
+<link href="/assets/logo-transparent.png" rel="apple-touch-icon"/>
+<link rel="manifest" href="/manifest.json"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://images.unsplash.com" rel="preconnect"/>
@@ -191,10 +191,11 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://sanautomation.co.in/"},
-    {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://sanautomation.co.in/#products"},
-    {"@type": "ListItem", "position": 3, "name": "Services", "item": "https://sanautomation.co.in/#services"},
-    {"@type": "ListItem", "position": 4, "name": "Projects", "item": "https://sanautomation.co.in/#projects"},
-    {"@type": "ListItem", "position": 5, "name": "Contact & RFQ", "item": "https://sanautomation.co.in/#contact"}
+    {"@type": "ListItem", "position": 2, "name": "About Us", "item": "https://sanautomation.co.in/about/"},
+    {"@type": "ListItem", "position": 3, "name": "Products", "item": "https://sanautomation.co.in/products/"},
+    {"@type": "ListItem", "position": 4, "name": "Services", "item": "https://sanautomation.co.in/services/"},
+    {"@type": "ListItem", "position": 5, "name": "Projects", "item": "https://sanautomation.co.in/projects/"},
+    {"@type": "ListItem", "position": 6, "name": "Contact & RFQ", "item": "https://sanautomation.co.in/contact/"}
   ]
 }
 </script>
@@ -248,7 +249,7 @@
   ]
 }
 </script>
-<link rel="stylesheet" href="css/style.css"/>
+<link rel="stylesheet" href="/css/style.css"/>
 </head>
 <body>
 <noscript>
@@ -262,16 +263,16 @@
 <header class="site-header">
 <div class="wrap header-row">
 <div class="brand" data-page="home">
-<img alt="SAN Automation Logo" class="brand-logo-img" src="assets/logo.png"/>
+<img alt="SAN Automation Logo" class="brand-logo-img" src="/assets/logo.png"/>
 </div>
 <!-- Desktop Nav (hidden on mobile via CSS) -->
 <nav aria-label="Main Navigation" class="site-nav" id="site-nav-desktop">
-<a class="nav-link active" data-page="home">Home</a>
-<a class="nav-link" data-page="about">About Us</a>
-<a class="nav-link" data-page="products">Products <span class="nav-count">11</span></a>
-<a class="nav-link" data-page="services">Services <span class="nav-count">10</span></a>
-<a class="nav-link" data-page="projects">Projects</a>
-<a class="nav-link" data-page="contact">Contact</a>
+<a href="/" class="nav-link active" data-page="home">Home</a>
+<a href="/about/" class="nav-link" data-page="about">About Us</a>
+<a href="/products/" class="nav-link" data-page="products">Products <span class="nav-count">11</span></a>
+<a href="/services/" class="nav-link" data-page="services">Services <span class="nav-count">10</span></a>
+<a href="/projects/" class="nav-link" data-page="projects">Projects</a>
+<a href="/contact/" class="nav-link" data-page="contact">Contact</a>
 </nav>
 <!-- Header Actions -->
 <div class="header-actions">
@@ -290,12 +291,12 @@
 </header>
 <!-- Mobile Full-Screen Nav Drawer (outside header to avoid stacking context trapping) -->
 <nav aria-label="Mobile Navigation" class="site-nav" id="site-nav" style="display:none;">
-<a class="nav-link active" data-page="home">Home</a>
-<a class="nav-link" data-page="about">About Us</a>
-<a class="nav-link" data-page="products">Products <span class="nav-count">11</span></a>
-<a class="nav-link" data-page="services">Services <span class="nav-count">10</span></a>
-<a class="nav-link" data-page="projects">Projects</a>
-<a class="nav-link" data-page="contact">Contact</a>
+<a href="/" class="nav-link active" data-page="home">Home</a>
+<a href="/about/" class="nav-link" data-page="about">About Us</a>
+<a href="/products/" class="nav-link" data-page="products">Products <span class="nav-count">11</span></a>
+<a href="/services/" class="nav-link" data-page="services">Services <span class="nav-count">10</span></a>
+<a href="/projects/" class="nav-link" data-page="projects">Projects</a>
+<a href="/contact/" class="nav-link" data-page="contact">Contact</a>
 <div class="mobile-nav-footer">
 <button class="btn btn-rust btn-block mobile-quote-btn" data-page="contact" type="button">
         Request a Technical Quote
@@ -321,23 +322,23 @@
 <div class="hero-bg-slides">
 <!-- Slide 1: Bangalore Manufacturing Facility -->
 <div class="hero-bg-slide active" data-index="0" data-tag="ELECTRONIC CITY • BANGALORE" data-title="Turnkey Engineering Facility">
-<img alt="SAN Automation 4,000 sq.ft Bangalore Manufacturing Facility" fetchpriority="high" loading="eager" src="assets/peenya_workshop.jpg"/>
+<img alt="SAN Automation 4,000 sq.ft Bangalore Manufacturing Facility" fetchpriority="high" loading="eager" src="/assets/peenya_workshop.jpg"/>
 </div>
 <!-- Slide 2: Robotic Welding Automation -->
 <div class="hero-bg-slide" data-index="1" data-tag="ROBOTICS &amp; AUTOMATION" data-title="6-Axis Robotic Welding Cells">
-<img alt="Turnkey Robotic Welding Automation Cell" fetchpriority="high" loading="eager" src="assets/robotic_welding.jpg"/>
+<img alt="Turnkey Robotic Welding Automation Cell" fetchpriority="high" loading="eager" src="/assets/robotic_welding.jpg"/>
 </div>
 <!-- Slide 3: 5-Axis Aerospace Precision Machining -->
 <div class="hero-bg-slide" data-index="2" data-tag="AEROSPACE &amp; DEFENSE" data-title="Sub-Micron 5-Axis CNC Machining">
-<img alt="5-Axis Aerospace Titanium Turbine Machining" fetchpriority="high" loading="eager" src="assets/aerospace_machining.jpg"/>
+<img alt="5-Axis Aerospace Titanium Turbine Machining" fetchpriority="high" loading="eager" src="/assets/aerospace_machining.jpg"/>
 </div>
 <!-- Slide 4: Special Purpose Machines -->
 <div class="hero-bg-slide" data-index="3" data-tag="CUSTOM AUTOMATION" data-title="Rotary Indexing Special Purpose Machines">
-<img alt="Automated Rotary Indexing Special Purpose Machine" fetchpriority="high" loading="eager" src="assets/spm_machine.jpg"/>
+<img alt="Automated Rotary Indexing Special Purpose Machine" fetchpriority="high" loading="eager" src="/assets/spm_machine.jpg"/>
 </div>
 <!-- Slide 5: High-Speed Conveyors -->
 <div class="hero-bg-slide" data-index="4" data-tag="MATERIAL HANDLING" data-title="Automated Conveyor Networks">
-<img alt="High-Speed Logistics Warehouse Conveyor Line" fetchpriority="high" loading="eager" src="assets/conveyor_system.jpg"/>
+<img alt="High-Speed Logistics Warehouse Conveyor Line" fetchpriority="high" loading="eager" src="/assets/conveyor_system.jpg"/>
 </div>
 </div>
 <!-- Dark Indux Contrast Gradient Overlay -->
@@ -498,7 +499,7 @@
 <!-- Right Media Column -->
 <div class="about-media-col">
 <div class="about-hero-img-wrap">
-<img alt="SAN Automation 4,000 sq.ft Heavy Engineering Facility Bangalore" class="about-hero-img" src="assets/peenya_workshop.jpg"/>
+<img alt="SAN Automation 4,000 sq.ft Heavy Engineering Facility Bangalore" class="about-hero-img" src="/assets/peenya_workshop.jpg"/>
 </div>
 <!-- 2x2 Feature Highlights -->
 <div class="about-features-2x2">
@@ -539,7 +540,7 @@
     <div class="home-cards-carousel" id="products-carousel">
       <!-- Card 1: SPM Machines -->
       <div class="home-card-v2" data-page="products" data-product="SPECIAL PURPOSE MACHINES (SPM)">
-        <img src="assets/spm_machine.jpg" alt="Special Purpose Machines (SPM)" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/spm_machine.jpg" alt="Special Purpose Machines (SPM)" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -562,7 +563,7 @@
 
       <!-- Card 2: Robotic Welding -->
       <div class="home-card-v2" data-page="products" data-product="ROBOTIC WELDING &amp; FABRICATION">
-        <img src="assets/robotic_welding.jpg" alt="Robotic Welding Cells" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/robotic_welding.jpg" alt="Robotic Welding Cells" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -585,7 +586,7 @@
 
       <!-- Card 3: Conveyor Systems -->
       <div class="home-card-v2" data-page="products" data-product="CONVEYORS">
-        <img src="assets/conveyor_system.jpg" alt="Conveyor Systems & Material Handling" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/conveyor_system.jpg" alt="Conveyor Systems & Material Handling" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -608,7 +609,7 @@
 
       <!-- Card 4: Hydraulic Presses -->
       <div class="home-card-v2" data-page="products" data-product="HYDRAULIC &amp; PNEUMATIC PRESSES">
-        <img src="assets/hydraulic_press.jpg" alt="Hydraulic & Pneumatic Presses" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/hydraulic_press.jpg" alt="Hydraulic & Pneumatic Presses" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -662,7 +663,7 @@
     <div class="home-cards-carousel" id="services-carousel">
       <!-- Card 1: Breakdown Service -->
       <div class="home-card-v2" data-page="contact" data-product="INDUSTRIAL MACHINE BREAKDOWN SERVICE">
-        <img src="assets/breakdown_service.jpg" alt="Industrial Machine Breakdown Service" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/breakdown_service.jpg" alt="Industrial Machine Breakdown Service" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -685,7 +686,7 @@
 
       <!-- Card 2: Spare Parts -->
       <div class="home-card-v2" data-page="services" data-product="SPARE PARTS MANUFACTURING">
-        <img src="assets/spare_parts.jpg" alt="Precision Spare Parts Manufacturing" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/spare_parts.jpg" alt="Precision Spare Parts Manufacturing" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -708,7 +709,7 @@
 
       <!-- Card 3: Machine Reconditioning -->
       <div class="home-card-v2" data-page="services" data-product="REPAIR &amp; RECONDITIONING">
-        <img src="assets/machine_reconditioning.jpg" alt="Industrial Machine Repair & Reconditioning" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/machine_reconditioning.jpg" alt="Industrial Machine Repair & Reconditioning" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -731,7 +732,7 @@
 
       <!-- Card 4: Electrical Panels & PLC -->
       <div class="home-card-v2" data-page="services" data-product="ELECTRICAL PANELS, PLC &amp; SCADA">
-        <img src="assets/electrical_panel.jpg" alt="Electrical Panels, PLC & SCADA Automation" class="home-card-v2-bg" loading="lazy">
+        <img src="/assets/electrical_panel.jpg" alt="Electrical Panels, PLC & SCADA Automation" class="home-card-v2-bg" loading="lazy">
         <div class="home-card-v2-overlay"></div>
         <div class="home-card-v2-content">
           <div class="home-card-v2-top">
@@ -1273,13 +1274,13 @@ Precision. Quality.<br>
 <section class="page" id="page-about">
   <!-- Inner Hero -->
   <div class="inner-hero inner-hero--about">
-    <img src="assets/peenya_workshop.jpg" alt="SAN Automation 4,000 sq.ft Heavy Engineering Facility" class="inner-hero-bg" loading="eager" fetchpriority="high">
+    <img src="/assets/peenya_workshop.jpg" alt="SAN Automation 4,000 sq.ft Heavy Engineering Facility" class="inner-hero-bg" loading="eager" fetchpriority="high">
     <div class="inner-hero-overlay"></div>
     <div class="inner-hero-grid"></div>
     <div class="inner-hero-glow"></div>
     <div class="wrap inner-hero-content">
           <div class="breadcrumbs">
-            <a data-page="home">Home</a> <span>/</span> <span>About Us</span>
+            <a href="/" data-page="home">Home</a> <span>/</span> <span>About Us</span>
           </div>
           <div class="inner-hero-badge">
             <span class="inner-hero-dot"></span>
@@ -1410,7 +1411,7 @@ Precision. Quality.<br>
           data-pillar-specs="6-Axis Multi-Payload Robots|Turnkey PLC &amp; HMI Code|Zero Fatigue Continuous Duty"
           data-pillar-product="Turnkey Robotic Automation Cells"
           tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Turnkey Robotic Automation specifications">
-          <img src="assets/robotic_welding.jpg" alt="SAN Turnkey Robotic Automation and Welding Cells Bangalore" class="home-card-v2-bg" loading="lazy">
+          <img src="/assets/robotic_welding.jpg" alt="SAN Turnkey Robotic Automation and Welding Cells Bangalore" class="home-card-v2-bg" loading="lazy">
           <div class="home-card-v2-overlay"></div>
           
           <div class="home-card-v2-content">
@@ -1443,7 +1444,7 @@ Precision. Quality.<br>
           data-pillar-specs="&plusmn;0.005mm Micro-Tolerances|Zeiss CNC CMM Quality Lab|100% Material Test Reports (MTR)"
           data-pillar-product="Sub-Micron Toolroom Machining Spares"
           tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Sub-Micron Toolroom Machining specifications">
-          <img src="assets/aerospace_machining.jpg" alt="Sub-Micron Toolroom Machining and Zeiss Metrology" class="home-card-v2-bg" loading="lazy">
+          <img src="/assets/aerospace_machining.jpg" alt="Sub-Micron Toolroom Machining and Zeiss Metrology" class="home-card-v2-bg" loading="lazy">
           <div class="home-card-v2-overlay"></div>
           
           <div class="home-card-v2-content">
@@ -1476,7 +1477,7 @@ Precision. Quality.<br>
           data-pillar-specs="50T-500T Hydraulic Capacities|Continuous 24/7 Duty Rating|FEA Stress-Tested Structural Steel"
           data-pillar-product="Heavy Material Handling Conveyors &amp; Cranes"
           tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Heavy Conveyors and Handling specifications">
-          <img src="assets/conveyor_system.jpg" alt="Heavy Conveyors, Overhead Cranes &amp; Material Handling" class="home-card-v2-bg" loading="lazy">
+          <img src="/assets/conveyor_system.jpg" alt="Heavy Conveyors, Overhead Cranes &amp; Material Handling" class="home-card-v2-bg" loading="lazy">
           <div class="home-card-v2-overlay"></div>
           
           <div class="home-card-v2-content">
@@ -1509,7 +1510,7 @@ Precision. Quality.<br>
           data-pillar-specs="Same-Day Bangalore Dispatch|24/7 Breakdown Hotline (+91 86107 77683)|Turnkey AMC Preventative Care"
           data-pillar-product="Emergency Breakdown &amp; Maintenance Support"
           tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Rapid Breakdown Field Support specifications">
-          <img src="assets/breakdown_service.jpg" alt="Rapid Emergency Maintenance &amp; Same-Day Field Dispatch" class="home-card-v2-bg" loading="lazy">
+          <img src="/assets/breakdown_service.jpg" alt="Rapid Emergency Maintenance &amp; Same-Day Field Dispatch" class="home-card-v2-bg" loading="lazy">
           <div class="home-card-v2-overlay"></div>
           
           <div class="home-card-v2-content">
@@ -1542,7 +1543,7 @@ Precision. Quality.<br>
           data-pillar-specs="99.8% Machinery Availability Target|Zero-Defect Quality Mandate|Transparent Engineering Communication"
           data-pillar-product="Custom SPM Design &amp; Zero Downtime Engineering"
           tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Our Strategic Mission details">
-          <img src="assets/spm_machine.jpg" alt="Our Mission: Eradicate Unplanned Plant Downtime" class="home-card-v2-bg" loading="lazy">
+          <img src="/assets/spm_machine.jpg" alt="Our Mission: Eradicate Unplanned Plant Downtime" class="home-card-v2-bg" loading="lazy">
           <div class="home-card-v2-overlay"></div>
           
           <div class="home-card-v2-content">
@@ -1575,7 +1576,7 @@ Precision. Quality.<br>
           data-pillar-specs="Industry 4.0 IoT Ready|End-to-End Turnkey Fabrication|Founded &amp; Directed by Navin G"
           data-pillar-product="Smart Factory 4.0 Modernization Consultation"
           tabindex="0" role="button" aria-haspopup="dialog" aria-label="View Our Industry 4.0 Vision details">
-          <img src="assets/peenya_workshop.jpg" alt="Our Vision: India's Most Dependable Smart Factory Partner" class="home-card-v2-bg" loading="lazy">
+          <img src="/assets/peenya_workshop.jpg" alt="Our Vision: India's Most Dependable Smart Factory Partner" class="home-card-v2-bg" loading="lazy">
           <div class="home-card-v2-overlay"></div>
           
           <div class="home-card-v2-content">
@@ -1683,13 +1684,13 @@ Precision. Quality.<br>
 <!-- ========================================== -->
 <section class="page" id="page-products">
 <div class="inner-hero inner-hero--products">
-  <img src="assets/robotic_welding.jpg" alt="SAN Automation Robotics and Industrial Machinery" class="inner-hero-bg" loading="eager" fetchpriority="high">
+  <img src="/assets/robotic_welding.jpg" alt="SAN Automation Robotics and Industrial Machinery" class="inner-hero-bg" loading="eager" fetchpriority="high">
   <div class="inner-hero-overlay"></div>
   <div class="inner-hero-grid"></div>
   <div class="inner-hero-glow"></div>
   <div class="wrap inner-hero-content">
         <div class="breadcrumbs">
-          <a data-page="home">Home</a> <span>/</span> <span>Products</span>
+          <a href="/" data-page="home">Home</a> <span>/</span> <span>Products</span>
         </div>
         <div class="inner-hero-badge">
           <span class="inner-hero-dot"></span>
@@ -1720,10 +1721,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 1: TROLLEYS -->
 <article class="catalog-card" data-category="material-handling">
 <div class="catalog-img-wrap">
-<img alt="TROLLEYS - Industrial Material Handling &amp; Tool Trolleys" class="catalog-img" loading="lazy" src="assets/industrial_trolley.jpg"/>
+<img alt="TROLLEYS - Industrial Material Handling &amp; Tool Trolleys" class="catalog-img" loading="lazy" src="/assets/industrial_trolley.jpg"/>
 <span class="catalog-img-badge">Material Handling</span>
 <span class="catalog-img-sla">Custom Engineered</span>
-<button aria-label="Preview 1. TROLLEYS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Heavy-duty industrial shopfloor trolleys, modular tool storage carts, ESD-safe PCB transfer trolleys, and high-capacity bin carts tailored for harsh workshop environments." data-preview-img="assets/industrial_trolley.jpg" data-preview-title="1. TROLLEYS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 1. TROLLEYS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Heavy-duty industrial shopfloor trolleys, modular tool storage carts, ESD-safe PCB transfer trolleys, and high-capacity bin carts tailored for harsh workshop environments." data-preview-img="/assets/industrial_trolley.jpg" data-preview-title="1. TROLLEYS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">1. TROLLEYS</h3>
 <p class="catalog-desc">Heavy-duty industrial shopfloor trolleys, modular tool storage carts, ESD-safe PCB transfer trolleys, and high-capacity bin carts tailored for harsh workshop environments.</p>
@@ -1743,10 +1744,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 2: CONVEYORS -->
 <article class="catalog-card" data-category="material-handling">
 <div class="catalog-img-wrap">
-<img alt="CONVEYORS - Industrial Belt, Roller, and Slat Conveyors" class="catalog-img" loading="lazy" src="assets/conveyor_system.jpg"/>
+<img alt="CONVEYORS - Industrial Belt, Roller, and Slat Conveyors" class="catalog-img" loading="lazy" src="/assets/conveyor_system.jpg"/>
 <span class="catalog-img-badge">Material Handling</span>
 <span class="catalog-img-sla">Turnkey Lines</span>
-<button aria-label="Preview 2. CONVEYORS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Complete conveyor solutions including motorized belt conveyors, gravity roller tracks, stainless steel slat conveyors, modular chain systems, and vertical indexing elevators." data-preview-img="assets/conveyor_system.jpg" data-preview-title="2. CONVEYORS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 2. CONVEYORS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Complete conveyor solutions including motorized belt conveyors, gravity roller tracks, stainless steel slat conveyors, modular chain systems, and vertical indexing elevators." data-preview-img="/assets/conveyor_system.jpg" data-preview-title="2. CONVEYORS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">2. CONVEYORS</h3>
 <p class="catalog-desc">Complete conveyor solutions including motorized belt conveyors, gravity roller tracks, stainless steel slat conveyors, modular chain systems, and vertical indexing elevators.</p>
@@ -1766,10 +1767,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 3: FORK LIFTER -->
 <article class="catalog-card" data-category="material-handling">
 <div class="catalog-img-wrap">
-<img alt="FORK LIFTER - Hydraulic and Electric Fork Lifters &amp; Stackers" class="catalog-img" loading="lazy" src="assets/fork_lifter.jpg"/>
+<img alt="FORK LIFTER - Hydraulic and Electric Fork Lifters &amp; Stackers" class="catalog-img" loading="lazy" src="/assets/fork_lifter.jpg"/>
 <span class="catalog-img-badge">Material Handling</span>
 <span class="catalog-img-sla">Heavy Duty</span>
-<button aria-label="Preview 3. FORK LIFTER" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Hydraulic and electric warehouse fork lifters, semi-electric pallet stackers, reach trucks, and custom heavy-duty die-handling lifters for safe shopfloor material logistics." data-preview-img="assets/fork_lifter.jpg" data-preview-title="3. FORK LIFTER" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 3. FORK LIFTER" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Hydraulic and electric warehouse fork lifters, semi-electric pallet stackers, reach trucks, and custom heavy-duty die-handling lifters for safe shopfloor material logistics." data-preview-img="/assets/fork_lifter.jpg" data-preview-title="3. FORK LIFTER" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">3. FORK LIFTER</h3>
 <p class="catalog-desc">Hydraulic and electric warehouse fork lifters, semi-electric pallet stackers, reach trucks, and custom heavy-duty die-handling lifters for safe shopfloor material logistics.</p>
@@ -1789,10 +1790,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 4: CRANE SETUPS (FOR INDUSTRIES) -->
 <article class="catalog-card" data-category="material-handling">
 <div class="catalog-img-wrap">
-<img alt="Overhead EOT Cranes &amp; Heavy Gantry Systems" class="catalog-img" loading="lazy" src="assets/crane_setup.jpg"/>
+<img alt="Overhead EOT Cranes &amp; Heavy Gantry Systems" class="catalog-img" loading="lazy" src="/assets/crane_setup.jpg"/>
 <span class="catalog-img-badge">Material Handling</span>
 <span class="catalog-img-sla">Turnkey Erected</span>
-<button aria-label="Preview 4. CRANE SETUPS (FOR INDUSTRIES)" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Engineered overhead crane systems including Single Girder EOT Cranes, Double Girder Cranes, Monorail Hoists, Jib Cranes, and custom Gantry crane setups for factory sheds and foundries." data-preview-img="assets/crane_setup.jpg" data-preview-title="4. CRANE SETUPS (FOR INDUSTRIES)" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 4. CRANE SETUPS (FOR INDUSTRIES)" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Engineered overhead crane systems including Single Girder EOT Cranes, Double Girder Cranes, Monorail Hoists, Jib Cranes, and custom Gantry crane setups for factory sheds and foundries." data-preview-img="/assets/crane_setup.jpg" data-preview-title="4. CRANE SETUPS (FOR INDUSTRIES)" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">4. CRANE SETUPS (FOR INDUSTRIES)</h3>
 <p class="catalog-desc">Engineered overhead crane systems including Single Girder EOT Cranes, Double Girder Cranes, Monorail Hoists, Jib Cranes, and custom Gantry crane setups for factory sheds and foundries.</p>
@@ -1812,10 +1813,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 5: ROBOTIC PICK AND PLACE FOR PRODUCTION LINES -->
 <article class="catalog-card" data-category="automation-robotics">
 <div class="catalog-img-wrap">
-<img alt="ROBOTIC PICK AND PLACE FOR PRODUCTION LINES" class="catalog-img" loading="lazy" src="assets/robotic_pick_place.jpg"/>
+<img alt="ROBOTIC PICK AND PLACE FOR PRODUCTION LINES" class="catalog-img" loading="lazy" src="/assets/robotic_pick_place.jpg"/>
 <span class="catalog-img-badge">Robotics &amp; Automation</span>
 <span class="catalog-img-sla">120 Picks/Min</span>
-<button aria-label="Preview 5. ROBOTIC PICK AND PLACE" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="High-speed Delta robots, SCARA arms, and 6-axis articulated pick-and-place automation cells designed for high-speed packaging, bin picking, sorting, and precision machine tending." data-preview-img="assets/robotic_pick_place.jpg" data-preview-title="5. ROBOTIC PICK AND PLACE" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 5. ROBOTIC PICK AND PLACE" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="High-speed Delta robots, SCARA arms, and 6-axis articulated pick-and-place automation cells designed for high-speed packaging, bin picking, sorting, and precision machine tending." data-preview-img="/assets/robotic_pick_place.jpg" data-preview-title="5. ROBOTIC PICK AND PLACE" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">5. ROBOTIC PICK AND PLACE</h3>
 <p class="catalog-desc">High-speed Delta robots, SCARA arms, and 6-axis articulated pick-and-place automation cells designed for high-speed packaging, bin picking, sorting, and precision machine tending.</p>
@@ -1835,10 +1836,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 6: SPECIAL PURPOSE MACHINES (SPM) -->
 <article class="catalog-card" data-category="automation-robotics">
 <div class="catalog-img-wrap">
-<img alt="Special Purpose Automated Rotary Indexing SPM" class="catalog-img" loading="lazy" src="assets/spm_machine.jpg"/>
+<img alt="Special Purpose Automated Rotary Indexing SPM" class="catalog-img" loading="lazy" src="/assets/spm_machine.jpg"/>
 <span class="catalog-img-badge">Custom SPM</span>
 <span class="catalog-img-sla">Turnkey Engineered</span>
-<button aria-label="Preview 6. SPECIAL PURPOSE MACHINES (SPM)" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Bespoke automated manufacturing machinery designed around your unique component manufacturing cycle—including multi-spindle drilling, tapping SPMs, rotary indexing tables, and leak-testing machines." data-preview-img="assets/spm_machine.jpg" data-preview-title="6. SPECIAL PURPOSE MACHINES (SPM)" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 6. SPECIAL PURPOSE MACHINES (SPM)" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Bespoke automated manufacturing machinery designed around your unique component manufacturing cycle—including multi-spindle drilling, tapping SPMs, rotary indexing tables, and leak-testing machines." data-preview-img="/assets/spm_machine.jpg" data-preview-title="6. SPECIAL PURPOSE MACHINES (SPM)" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">6. SPECIAL PURPOSE MACHINES (SPM)</h3>
 <p class="catalog-desc">Bespoke automated manufacturing machinery designed around your unique component manufacturing cycle—including multi-spindle drilling, tapping SPMs, rotary indexing tables, and leak-testing machines.</p>
@@ -1858,10 +1859,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 7: INDUSTRIAL HYDRAULIC & PNEUMATIC PRESSES -->
 <article class="catalog-card" data-category="automation-robotics">
 <div class="catalog-img-wrap">
-<img alt="Industrial Hydraulic Stamping &amp; Forming Presses" class="catalog-img" loading="lazy" src="assets/hydraulic_press.jpg"/>
+<img alt="Industrial Hydraulic Stamping &amp; Forming Presses" class="catalog-img" loading="lazy" src="/assets/hydraulic_press.jpg"/>
 <span class="catalog-img-badge">Power Presses</span>
 <span class="catalog-img-sla">10T to 500T</span>
-<button aria-label="Preview 7. HYDRAULIC &amp; PNEUMATIC PRESSES" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="C-frame, 4-column pillar, and H-frame heavy-duty hydraulic and pneumatic presses engineered for blanking, deep drawing, straightening, coining, and bushing insertion applications." data-preview-img="assets/hydraulic_press.jpg" data-preview-title="7. HYDRAULIC &amp; PNEUMATIC PRESSES" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 7. HYDRAULIC &amp; PNEUMATIC PRESSES" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="C-frame, 4-column pillar, and H-frame heavy-duty hydraulic and pneumatic presses engineered for blanking, deep drawing, straightening, coining, and bushing insertion applications." data-preview-img="/assets/hydraulic_press.jpg" data-preview-title="7. HYDRAULIC &amp; PNEUMATIC PRESSES" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">7. HYDRAULIC &amp; PNEUMATIC PRESSES</h3>
 <p class="catalog-desc">C-frame, 4-column pillar, and H-frame heavy-duty hydraulic and pneumatic presses engineered for blanking, deep drawing, straightening, coining, and bushing insertion applications.</p>
@@ -1881,10 +1882,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 8: JIGS, FIXTURES & PRECISION TOOLING -->
 <article class="catalog-card" data-category="tooling-safety">
 <div class="catalog-img-wrap">
-<img alt="Precision Fixture Plates with Clamps &amp; CNC Tooling" class="catalog-img" loading="lazy" src="assets/jigs_fixtures.jpg"/>
+<img alt="Precision Fixture Plates with Clamps &amp; CNC Tooling" class="catalog-img" loading="lazy" src="/assets/jigs_fixtures.jpg"/>
 <span class="catalog-img-badge">Tooling &amp; Jigs</span>
 <span class="catalog-img-sla">±0.005mm</span>
-<button aria-label="Preview 8. JIGS, FIXTURES &amp; TOOLING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Precision welding fixtures, CNC machining fixture plates, hydraulic clamping jigs, and go/no-go inspection gauges fabricated from hardened alloy tool steel with cryogenic treatment." data-preview-img="assets/jigs_fixtures.jpg" data-preview-title="8. JIGS, FIXTURES &amp; TOOLING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 8. JIGS, FIXTURES &amp; TOOLING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Precision welding fixtures, CNC machining fixture plates, hydraulic clamping jigs, and go/no-go inspection gauges fabricated from hardened alloy tool steel with cryogenic treatment." data-preview-img="/assets/jigs_fixtures.jpg" data-preview-title="8. JIGS, FIXTURES &amp; TOOLING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">8. JIGS, FIXTURES &amp; TOOLING</h3>
 <p class="catalog-desc">Precision welding fixtures, CNC machining fixture plates, hydraulic clamping jigs, and go/no-go inspection gauges fabricated from hardened alloy tool steel with cryogenic treatment.</p>
@@ -1904,10 +1905,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 9: AUTOMATED TEST BENCHES & END-OF-LINE RIGS -->
 <article class="catalog-card" data-category="tooling-safety">
 <div class="catalog-img-wrap">
-<img alt="Automated Quality Test Benches &amp; End-of-Line Rigs" class="catalog-img" loading="lazy" src="assets/test_bench.jpg"/>
+<img alt="Automated Quality Test Benches &amp; End-of-Line Rigs" class="catalog-img" loading="lazy" src="/assets/test_bench.jpg"/>
 <span class="catalog-img-badge">Test Benches</span>
 <span class="catalog-img-sla">Zero-Defect QA</span>
-<button aria-label="Preview 9. TEST BENCHES &amp; EOL RIGS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="End-of-line quality validation rigs, pneumatic decay leak-testing benches, hydraulic burst pressure stands, and automated torque/load endurance rigs with real-time test cert printing." data-preview-img="assets/test_bench.jpg" data-preview-title="9. TEST BENCHES &amp; EOL RIGS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 9. TEST BENCHES &amp; EOL RIGS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="End-of-line quality validation rigs, pneumatic decay leak-testing benches, hydraulic burst pressure stands, and automated torque/load endurance rigs with real-time test cert printing." data-preview-img="/assets/test_bench.jpg" data-preview-title="9. TEST BENCHES &amp; EOL RIGS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">9. TEST BENCHES &amp; EOL RIGS</h3>
 <p class="catalog-desc">End-of-line quality validation rigs, pneumatic decay leak-testing benches, hydraulic burst pressure stands, and automated torque/load endurance rigs with real-time test cert printing.</p>
@@ -1927,10 +1928,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 10: MACHINE SAFETY ENCLOSURES & PERIMETER GUARDING -->
 <article class="catalog-card" data-category="tooling-safety">
 <div class="catalog-img-wrap">
-<img alt="Perimeter Safety Guarding &amp; Machine Enclosures" class="catalog-img" loading="lazy" src="assets/safety_guarding.jpg"/>
+<img alt="Perimeter Safety Guarding &amp; Machine Enclosures" class="catalog-img" loading="lazy" src="/assets/safety_guarding.jpg"/>
 <span class="catalog-img-badge">Safety Guarding</span>
 <span class="catalog-img-sla">OSHA / CE Rated</span>
-<button aria-label="Preview 10. SAFETY ENCLOSURES &amp; GUARDING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Modular extruded aluminum and welded steel mesh perimeter machine guarding, robotic cell enclosures, safety acoustic booths, and interlocked sliding/hinged safety access doors." data-preview-img="assets/safety_guarding.jpg" data-preview-title="10. SAFETY ENCLOSURES &amp; GUARDING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 10. SAFETY ENCLOSURES &amp; GUARDING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Modular extruded aluminum and welded steel mesh perimeter machine guarding, robotic cell enclosures, safety acoustic booths, and interlocked sliding/hinged safety access doors." data-preview-img="/assets/safety_guarding.jpg" data-preview-title="10. SAFETY ENCLOSURES &amp; GUARDING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">10. SAFETY ENCLOSURES &amp; GUARDING</h3>
 <p class="catalog-desc">Modular extruded aluminum and welded steel mesh perimeter machine guarding, robotic cell enclosures, safety acoustic booths, and interlocked sliding/hinged safety access doors.</p>
@@ -1950,10 +1951,10 @@ Precision. Quality.<br>
 <!-- PRODUCT 11: ROBOTIC WELDING AND FABRICATION AUTOMATION -->
 <article class="catalog-card" data-category="automation-robotics">
 <div class="catalog-img-wrap">
-<img alt="ROBOTIC WELDING AND FABRICATION AUTOMATION" class="catalog-img" loading="lazy" src="assets/robotic_welding.jpg"/>
+<img alt="ROBOTIC WELDING AND FABRICATION AUTOMATION" class="catalog-img" loading="lazy" src="/assets/robotic_welding.jpg"/>
 <span class="catalog-img-badge">Robotics &amp; Automation</span>
 <span class="catalog-img-sla">Zero-Spatter Seams</span>
-<button aria-label="Preview 11. ROBOTIC WELDING &amp; FABRICATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Complete turnkey robotic welding cells with 6-axis robot arms, synchronized 2-axis rotary workpiece positioners, automatic torch clean stations, and fume extraction hoods." data-preview-img="assets/robotic_welding.jpg" data-preview-title="11. ROBOTIC WELDING &amp; FABRICATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 11. ROBOTIC WELDING &amp; FABRICATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Complete turnkey robotic welding cells with 6-axis robot arms, synchronized 2-axis rotary workpiece positioners, automatic torch clean stations, and fume extraction hoods." data-preview-img="/assets/robotic_welding.jpg" data-preview-title="11. ROBOTIC WELDING &amp; FABRICATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">11. ROBOTIC WELDING &amp; FABRICATION</h3>
 <p class="catalog-desc">Complete turnkey robotic welding cells with 6-axis robot arms, synchronized 2-axis rotary workpiece positioners, automatic torch clean stations, and fume extraction hoods.</p>
@@ -1978,13 +1979,13 @@ Precision. Quality.<br>
 <!-- ========================================== -->
 <section class="page" id="page-services">
 <div class="inner-hero inner-hero--services">
-  <img src="assets/breakdown_service.jpg" alt="SAN Automation 24/7 Machine Breakdown &amp; Toolroom Engineering" class="inner-hero-bg" loading="eager" fetchpriority="high">
+  <img src="/assets/breakdown_service.jpg" alt="SAN Automation 24/7 Machine Breakdown &amp; Toolroom Engineering" class="inner-hero-bg" loading="eager" fetchpriority="high">
   <div class="inner-hero-overlay"></div>
   <div class="inner-hero-grid"></div>
   <div class="inner-hero-glow"></div>
   <div class="wrap inner-hero-content">
         <div class="breadcrumbs">
-          <a data-page="home">Home</a> <span>/</span> <span>Services</span>
+          <a href="/" data-page="home">Home</a> <span>/</span> <span>Services</span>
         </div>
         <div class="inner-hero-badge">
           <span class="inner-hero-dot"></span>
@@ -2015,10 +2016,10 @@ Precision. Quality.<br>
 <!-- SERVICE 1: INDUSTRIAL MACHINE BREAKDOWN SERVICE -->
 <article class="catalog-card" data-category="emergency-repairs">
 <div class="catalog-img-wrap">
-<img alt="INDUSTRIAL MACHINE BREAKDOWN SERVICE - Rapid Factory Response" class="catalog-img" loading="lazy" src="assets/breakdown_service.jpg"/>
+<img alt="INDUSTRIAL MACHINE BREAKDOWN SERVICE - Rapid Factory Response" class="catalog-img" loading="lazy" src="/assets/breakdown_service.jpg"/>
 <span class="catalog-img-badge" style="background:var(--san-rust)">24/7 Rapid Emergency</span>
 <span class="catalog-img-sla">2-4 Hr Response</span>
-<button aria-label="Preview 1. MACHINE BREAKDOWN SERVICE" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Emergency rapid-response on-site mechanical and electrical troubleshooting for CNC machining centers, stamping presses, hydraulic systems, and automated production conveyors." data-preview-img="assets/breakdown_service.jpg" data-preview-title="1. MACHINE BREAKDOWN SERVICE" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 1. MACHINE BREAKDOWN SERVICE" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Emergency rapid-response on-site mechanical and electrical troubleshooting for CNC machining centers, stamping presses, hydraulic systems, and automated production conveyors." data-preview-img="/assets/breakdown_service.jpg" data-preview-title="1. MACHINE BREAKDOWN SERVICE" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">1. MACHINE BREAKDOWN SERVICE</h3>
 <p class="catalog-desc">Emergency rapid-response on-site mechanical and electrical troubleshooting for CNC machining centers, stamping presses, hydraulic systems, and automated production conveyors.</p>
@@ -2038,10 +2039,10 @@ Precision. Quality.<br>
 <!-- SERVICE 2: INDUSTRIAL SPARE PARTS MANUFACTURING -->
 <article class="catalog-card" data-category="mfg-fabrication">
 <div class="catalog-img-wrap">
-<img alt="INDUSTRIAL SPARE PARTS MANUFACTURING - Precision CNC Machined Spares" class="catalog-img" loading="lazy" src="assets/spare_parts.jpg"/>
+<img alt="INDUSTRIAL SPARE PARTS MANUFACTURING - Precision CNC Machined Spares" class="catalog-img" loading="lazy" src="/assets/spare_parts.jpg"/>
 <span class="catalog-img-badge">Precision CNC</span>
 <span class="catalog-img-sla">24-72h Rush Mfg</span>
-<button aria-label="Preview 2. SPARE PARTS MANUFACTURING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="High-precision on-demand manufacturing of critical, obsolete, or imported machine spares, including splined shafts, spur/helical gears, bronze bushings, lead screws, and couplings." data-preview-img="assets/spare_parts.jpg" data-preview-title="2. SPARE PARTS MANUFACTURING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 2. SPARE PARTS MANUFACTURING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="High-precision on-demand manufacturing of critical, obsolete, or imported machine spares, including splined shafts, spur/helical gears, bronze bushings, lead screws, and couplings." data-preview-img="/assets/spare_parts.jpg" data-preview-title="2. SPARE PARTS MANUFACTURING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">2. SPARE PARTS MANUFACTURING</h3>
 <p class="catalog-desc">High-precision on-demand manufacturing of critical, obsolete, or imported machine spares, including splined shafts, spur/helical gears, bronze bushings, lead screws, and couplings.</p>
@@ -2061,10 +2062,10 @@ Precision. Quality.<br>
 <!-- SERVICE 3: MACHINE REPAIR AND RECONDITIONING -->
 <article class="catalog-card" data-category="emergency-repairs">
 <div class="catalog-img-wrap">
-<img alt="MACHINE REPAIR AND RECONDITIONING - Complete Overhaul &amp; Retrofitting" class="catalog-img" loading="lazy" src="assets/machine_reconditioning.jpg"/>
+<img alt="MACHINE REPAIR AND RECONDITIONING - Complete Overhaul &amp; Retrofitting" class="catalog-img" loading="lazy" src="/assets/machine_reconditioning.jpg"/>
 <span class="catalog-img-badge" style="background:var(--san-blue)">Machine Rebuild</span>
 <span class="catalog-img-sla">6-Month Warranty</span>
-<button aria-label="Preview 3. REPAIR &amp; RECONDITIONING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Complete mechanical and electrical teardown, guideway precision hand scraping &amp; grinding, spindle rebuilds, ball screw renewals, hydraulic overhaul, and modern CNC retrofit." data-preview-img="assets/machine_reconditioning.jpg" data-preview-title="3. REPAIR &amp; RECONDITIONING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 3. REPAIR &amp; RECONDITIONING" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Complete mechanical and electrical teardown, guideway precision hand scraping &amp; grinding, spindle rebuilds, ball screw renewals, hydraulic overhaul, and modern CNC retrofit." data-preview-img="/assets/machine_reconditioning.jpg" data-preview-title="3. REPAIR &amp; RECONDITIONING" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">3. REPAIR &amp; RECONDITIONING</h3>
 <p class="catalog-desc">Complete mechanical and electrical teardown, guideway precision hand scraping &amp; grinding, spindle rebuilds, ball screw renewals, hydraulic overhaul, and modern CNC retrofit.</p>
@@ -2084,10 +2085,10 @@ Precision. Quality.<br>
 <!-- SERVICE 4: CONVEYOR AND MATERIAL HANDLING SERVICE -->
 <article class="catalog-card" data-category="emergency-repairs">
 <div class="catalog-img-wrap">
-<img alt="CONVEYOR AND MATERIAL HANDLING SERVICE - Belt Splicing &amp; Maintenance" class="catalog-img" loading="lazy" src="assets/conveyor_system.jpg"/>
+<img alt="CONVEYOR AND MATERIAL HANDLING SERVICE - Belt Splicing &amp; Maintenance" class="catalog-img" loading="lazy" src="/assets/conveyor_system.jpg"/>
 <span class="catalog-img-badge">Material Handling</span>
 <span class="catalog-img-sla">Zero-Slack Tuning</span>
-<button aria-label="Preview 4. CONVEYOR &amp; MATERIAL HANDLING SERVICE" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Preventive and breakdown servicing of belt conveyors, chain systems, and overhead monorails—including hot/cold belt vulcanizing, motorized pulley changeouts, and roller bearing replacement." data-preview-img="assets/conveyor_system.jpg" data-preview-title="4. CONVEYOR &amp; MATERIAL HANDLING SERVICE" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 4. CONVEYOR &amp; MATERIAL HANDLING SERVICE" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Preventive and breakdown servicing of belt conveyors, chain systems, and overhead monorails—including hot/cold belt vulcanizing, motorized pulley changeouts, and roller bearing replacement." data-preview-img="/assets/conveyor_system.jpg" data-preview-title="4. CONVEYOR &amp; MATERIAL HANDLING SERVICE" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">4. CONVEYOR &amp; MATERIAL HANDLING SERVICE</h3>
 <p class="catalog-desc">Preventive and breakdown servicing of belt conveyors, chain systems, and overhead monorails—including hot/cold belt vulcanizing, motorized pulley changeouts, and roller bearing replacement.</p>
@@ -2107,10 +2108,10 @@ Precision. Quality.<br>
 <!-- SERVICE 5: PREVENTIVE AND ANNUAL MAINTENANCE (AMC) -->
 <article class="catalog-card" data-category="automation-maintenance">
 <div class="catalog-img-wrap">
-<img alt="PREVENTIVE AND ANNUAL MAINTENANCE(AMC) - Guaranteed Machine Uptime Contracts" class="catalog-img" loading="lazy" src="assets/preventive_amc.jpg"/>
+<img alt="PREVENTIVE AND ANNUAL MAINTENANCE(AMC) - Guaranteed Machine Uptime Contracts" class="catalog-img" loading="lazy" src="/assets/preventive_amc.jpg"/>
 <span class="catalog-img-badge" style="background:var(--san-blue)">Annual AMC</span>
 <span class="catalog-img-sla">Guaranteed Uptime</span>
-<button aria-label="Preview 5. PREVENTIVE &amp; ANNUAL MAINTENANCE (AMC)" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Structured comprehensive and non-comprehensive AMC contracts designed to ensure 98%+ equipment uptime, early failure detection through vibration analysis, and priority breakdown attendance." data-preview-img="assets/preventive_amc.jpg" data-preview-title="5. PREVENTIVE &amp; ANNUAL MAINTENANCE (AMC)" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 5. PREVENTIVE &amp; ANNUAL MAINTENANCE (AMC)" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Structured comprehensive and non-comprehensive AMC contracts designed to ensure 98%+ equipment uptime, early failure detection through vibration analysis, and priority breakdown attendance." data-preview-img="/assets/preventive_amc.jpg" data-preview-title="5. PREVENTIVE &amp; ANNUAL MAINTENANCE (AMC)" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">5. PREVENTIVE &amp; ANNUAL MAINTENANCE (AMC)</h3>
 <p class="catalog-desc">Structured comprehensive and non-comprehensive AMC contracts designed to ensure 98%+ equipment uptime, early failure detection through vibration analysis, and priority breakdown attendance.</p>
@@ -2130,10 +2131,10 @@ Precision. Quality.<br>
 <!-- SERVICE 6: RETROFITTING & MACHINE MODERNIZATION -->
 <article class="catalog-card" data-category="automation-maintenance">
 <div class="catalog-img-wrap">
-<img alt="RETROFITTING &amp; MACHINE MODERNIZATION - Upgrading Legacy Controls to Modern CNC" class="catalog-img" loading="lazy" src="assets/robotic_pick_place.jpg"/>
+<img alt="RETROFITTING &amp; MACHINE MODERNIZATION - Upgrading Legacy Controls to Modern CNC" class="catalog-img" loading="lazy" src="/assets/robotic_pick_place.jpg"/>
 <span class="catalog-img-badge">Modernization</span>
 <span class="catalog-img-sla">Industry 4.0</span>
-<button aria-label="Preview 6. RETROFITTING &amp; MODERNIZATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Modernizing legacy conventional or obsolete NC machines by integrating Siemens / Fanuc / Mitsubishi CNC controllers, AC digital servo drives, precision optical linear scales, and IoT telemetry." data-preview-img="assets/robotic_pick_place.jpg" data-preview-title="6. RETROFITTING &amp; MODERNIZATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 6. RETROFITTING &amp; MODERNIZATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Modernizing legacy conventional or obsolete NC machines by integrating Siemens / Fanuc / Mitsubishi CNC controllers, AC digital servo drives, precision optical linear scales, and IoT telemetry." data-preview-img="/assets/robotic_pick_place.jpg" data-preview-title="6. RETROFITTING &amp; MODERNIZATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">6. RETROFITTING &amp; MODERNIZATION</h3>
 <p class="catalog-desc">Modernizing legacy conventional or obsolete NC machines by integrating Siemens / Fanuc / Mitsubishi CNC controllers, AC digital servo drives, precision optical linear scales, and IoT telemetry.</p>
@@ -2153,10 +2154,10 @@ Precision. Quality.<br>
 <!-- SERVICE 7: ON-SITE PRECISION WELDING & HEAVY FABRICATION -->
 <article class="catalog-card" data-category="mfg-fabrication">
 <div class="catalog-img-wrap">
-<img alt="ON-SITE PRECISION WELDING &amp; HEAVY FABRICATION" class="catalog-img" loading="lazy" src="assets/robotic_welding.jpg"/>
+<img alt="ON-SITE PRECISION WELDING &amp; HEAVY FABRICATION" class="catalog-img" loading="lazy" src="/assets/robotic_welding.jpg"/>
 <span class="catalog-img-badge" style="background:var(--san-blue)">Field Welding</span>
 <span class="catalog-img-sla">ASME IX Certified</span>
-<button aria-label="Preview 7. ON-SITE WELDING &amp; FABRICATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Certified mobile welding engineers deployed with diesel generator welders for emergency structural crane repairs, cracked press bed stitching, cast iron repairs, and heavy pipeline fabrication." data-preview-img="assets/robotic_welding.jpg" data-preview-title="7. ON-SITE WELDING &amp; FABRICATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 7. ON-SITE WELDING &amp; FABRICATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Certified mobile welding engineers deployed with diesel generator welders for emergency structural crane repairs, cracked press bed stitching, cast iron repairs, and heavy pipeline fabrication." data-preview-img="/assets/robotic_welding.jpg" data-preview-title="7. ON-SITE WELDING &amp; FABRICATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">7. ON-SITE WELDING &amp; FABRICATION</h3>
 <p class="catalog-desc">Certified mobile welding engineers deployed with diesel generator welders for emergency structural crane repairs, cracked press bed stitching, cast iron repairs, and heavy pipeline fabrication.</p>
@@ -2176,10 +2177,10 @@ Precision. Quality.<br>
 <!-- SERVICE 8: ELECTRICAL PANEL DESIGN, PLC PROGRAMMING & SCADA -->
 <article class="catalog-card" data-category="automation-maintenance">
 <div class="catalog-img-wrap">
-<img alt="Industrial Electrical Control Panels, PLC &amp; SCADA" class="catalog-img" loading="lazy" src="assets/electrical_panel.jpg"/>
+<img alt="Industrial Electrical Control Panels, PLC &amp; SCADA" class="catalog-img" loading="lazy" src="/assets/electrical_panel.jpg"/>
 <span class="catalog-img-badge">Electrical &amp; PLC</span>
 <span class="catalog-img-sla">CPRI Standard</span>
-<button aria-label="Preview 8. ELECTRICAL PANELS, PLC &amp; SCADA" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Custom CPRI-standard control panels, PLC programming (Siemens, Rockwell, Mitsubishi, Omron), variable frequency drive (VFD) panels, and plant-wide SCADA data acquisition dashboards." data-preview-img="assets/electrical_panel.jpg" data-preview-title="8. ELECTRICAL PANELS, PLC &amp; SCADA" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 8. ELECTRICAL PANELS, PLC &amp; SCADA" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Custom CPRI-standard control panels, PLC programming (Siemens, Rockwell, Mitsubishi, Omron), variable frequency drive (VFD) panels, and plant-wide SCADA data acquisition dashboards." data-preview-img="/assets/electrical_panel.jpg" data-preview-title="8. ELECTRICAL PANELS, PLC &amp; SCADA" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">8. ELECTRICAL PANELS, PLC &amp; SCADA</h3>
 <p class="catalog-desc">Custom CPRI-standard control panels, PLC programming (Siemens, Rockwell, Mitsubishi, Omron), variable frequency drive (VFD) panels, and plant-wide SCADA data acquisition dashboards.</p>
@@ -2199,10 +2200,10 @@ Precision. Quality.<br>
 <!-- SERVICE 9: FACTORY SHIFTING, MACHINE RELOCATION & COMMISSIONING -->
 <article class="catalog-card" data-category="emergency-repairs">
 <div class="catalog-img-wrap">
-<img alt="Factory Machine Rigging, Skates &amp; Turnkey Relocation" class="catalog-img" loading="lazy" src="assets/factory_relocation.jpg"/>
+<img alt="Factory Machine Rigging, Skates &amp; Turnkey Relocation" class="catalog-img" loading="lazy" src="/assets/factory_relocation.jpg"/>
 <span class="catalog-img-badge" style="background:var(--san-blue)">Rigging &amp; Shifting</span>
 <span class="catalog-img-sla">Turnkey Transit</span>
-<button aria-label="Preview 9. FACTORY SHIFTING &amp; RELOCATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="End-to-end heavy machinery de-commissioning, heavy rigging with hydraulic jacks &amp; machine skates, air-ride transport, re-anchoring, precision leveling, and geometric alignment." data-preview-img="assets/factory_relocation.jpg" data-preview-title="9. FACTORY SHIFTING &amp; RELOCATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 9. FACTORY SHIFTING &amp; RELOCATION" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="End-to-end heavy machinery de-commissioning, heavy rigging with hydraulic jacks &amp; machine skates, air-ride transport, re-anchoring, precision leveling, and geometric alignment." data-preview-img="/assets/factory_relocation.jpg" data-preview-title="9. FACTORY SHIFTING &amp; RELOCATION" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">9. FACTORY SHIFTING &amp; RELOCATION</h3>
 <p class="catalog-desc">End-to-end heavy machinery de-commissioning, heavy rigging with hydraulic jacks &amp; machine skates, air-ride transport, re-anchoring, precision leveling, and geometric alignment.</p>
@@ -2222,10 +2223,10 @@ Precision. Quality.<br>
 <!-- SERVICE 10: REVERSE ENGINEERING AND CUSTOM MECHANICAL COMPONENTS -->
 <article class="catalog-card" data-category="mfg-fabrication">
 <div class="catalog-img-wrap">
-<img alt="High-Precision 3D Laser Scanning Metrology &amp; Reverse Engineering" class="catalog-img" loading="lazy" src="assets/reverse_engineering.jpg"/>
+<img alt="High-Precision 3D Laser Scanning Metrology &amp; Reverse Engineering" class="catalog-img" loading="lazy" src="/assets/reverse_engineering.jpg"/>
 <span class="catalog-img-badge">Reverse Eng</span>
 <span class="catalog-img-sla">3D Laser Scanned</span>
-<button aria-label="Preview 10. REVERSE ENGINEERING &amp; COMPONENTS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Digitizing broken, worn-out, or undocumented legacy components using 3D blue-light optical scanning, metallurgical chemical spectroscopy, CAD parametric recreation, and CNC reproduction." data-preview-img="assets/reverse_engineering.jpg" data-preview-title="10. REVERSE ENGINEERING &amp; COMPONENTS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 10. REVERSE ENGINEERING &amp; COMPONENTS" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Digitizing broken, worn-out, or undocumented legacy components using 3D blue-light optical scanning, metallurgical chemical spectroscopy, CAD parametric recreation, and CNC reproduction." data-preview-img="/assets/reverse_engineering.jpg" data-preview-title="10. REVERSE ENGINEERING &amp; COMPONENTS" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">10. REVERSE ENGINEERING &amp; COMPONENTS</h3>
 <p class="catalog-desc">Digitizing broken, worn-out, or undocumented legacy components using 3D blue-light optical scanning, metallurgical chemical spectroscopy, CAD parametric recreation, and CNC reproduction.</p>
@@ -2250,13 +2251,13 @@ Precision. Quality.<br>
 <!-- ========================================== -->
 <section class="page" id="page-projects">
 <div class="inner-hero inner-hero--projects">
-  <img src="assets/hydraulic_press.jpg" alt="SAN Automation Commissioned Industrial Projects" class="inner-hero-bg" loading="eager" fetchpriority="high">
+  <img src="/assets/hydraulic_press.jpg" alt="SAN Automation Commissioned Industrial Projects" class="inner-hero-bg" loading="eager" fetchpriority="high">
   <div class="inner-hero-overlay"></div>
   <div class="inner-hero-grid"></div>
   <div class="inner-hero-glow"></div>
   <div class="wrap inner-hero-content">
         <div class="breadcrumbs">
-          <a data-page="home">Home</a> <span>/</span> <span>Projects</span>
+          <a href="/" data-page="home">Home</a> <span>/</span> <span>Projects</span>
         </div>
         <div class="inner-hero-badge">
           <span class="inner-hero-dot"></span>
@@ -2279,9 +2280,9 @@ Precision. Quality.<br>
 <!-- Project 1 -->
 <div class="catalog-card">
 <div class="catalog-img-wrap">
-<img alt="Automotive Chassis Robotic Welding Line" class="catalog-img" loading="lazy" src="assets/robotic_welding.jpg"/>
+<img alt="Automotive Chassis Robotic Welding Line" class="catalog-img" loading="lazy" src="/assets/robotic_welding.jpg"/>
 <span class="catalog-img-badge" style="background:var(--san-blue)">Automotive OEM</span>
-<button aria-label="Preview Automotive Chassis Robotic Welding Cell" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Engineered and installed twin 6-axis robotic welding cells with rotating positioners and safety light curtains for an automotive tier-1 chassis supplier in Bidadi." data-preview-img="assets/robotic_welding.jpg" data-preview-title="Automotive Chassis Robotic Welding Cell" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview Automotive Chassis Robotic Welding Cell" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Engineered and installed twin 6-axis robotic welding cells with rotating positioners and safety light curtains for an automotive tier-1 chassis supplier in Bidadi." data-preview-img="/assets/robotic_welding.jpg" data-preview-title="Automotive Chassis Robotic Welding Cell" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">Automotive Chassis Robotic Welding Cell</h3>
 <p class="catalog-desc">Engineered and installed twin 6-axis robotic welding cells with rotating positioners and safety light curtains for an automotive tier-1 chassis supplier in Bidadi.</p>
@@ -2299,9 +2300,9 @@ Precision. Quality.<br>
 <!-- Project 2 -->
 <div class="catalog-card">
 <div class="catalog-img-wrap">
-<img alt="Conveyor Assembly Line for Logistics Center" class="catalog-img" loading="lazy" src="assets/conveyor_system.jpg"/>
+<img alt="Conveyor Assembly Line for Logistics Center" class="catalog-img" loading="lazy" src="/assets/conveyor_system.jpg"/>
 <span class="catalog-img-badge">Material Handling</span>
-<button aria-label="Preview 85-Meter Modular Sorting Conveyor Line" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Turnkey design, fabrication, and PLC integration of a high-speed motorized sorting conveyor for an e-commerce fulfillment hub in Hosur." data-preview-img="assets/conveyor_system.jpg" data-preview-title="85-Meter Modular Sorting Conveyor Line" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview 85-Meter Modular Sorting Conveyor Line" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Turnkey design, fabrication, and PLC integration of a high-speed motorized sorting conveyor for an e-commerce fulfillment hub in Hosur." data-preview-img="/assets/conveyor_system.jpg" data-preview-title="85-Meter Modular Sorting Conveyor Line" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">85-Meter Modular Sorting Conveyor Line</h3>
 <p class="catalog-desc">Turnkey design, fabrication, and PLC integration of a high-speed motorized sorting conveyor for an e-commerce fulfillment hub in Hosur.</p>
@@ -2319,9 +2320,9 @@ Precision. Quality.<br>
 <!-- Project 3 -->
 <div class="catalog-card">
 <div class="catalog-img-wrap">
-<img alt="Industrial Hydraulic Stamping &amp; Forming Presses" class="catalog-img" loading="lazy" src="assets/hydraulic_press.jpg"/>
+<img alt="Industrial Hydraulic Stamping &amp; Forming Presses" class="catalog-img" loading="lazy" src="/assets/hydraulic_press.jpg"/>
 <span class="catalog-img-badge" style="background:var(--danger)">Emergency Breakdown</span>
-<button aria-label="Preview Emergency 200T Hydraulic Press Recovery" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Immediate 3-hour mobilization to repair catastrophic cylinder seal failure and PLC safety interlock faults on a continuous stamping press in Bangalore." data-preview-img="assets/hydraulic_press.jpg" data-preview-title="Emergency 200T Hydraulic Press Recovery" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
+<button aria-label="Preview Emergency 200T Hydraulic Press Recovery" class="card-preview-btn" data-preview-badge="PRECISION ENGINEERING" data-preview-desc="Immediate 3-hour mobilization to repair catastrophic cylinder seal failure and PLC safety interlock faults on a continuous stamping press in Bangalore." data-preview-img="/assets/hydraulic_press.jpg" data-preview-title="Emergency 200T Hydraulic Press Recovery" type="button"><svg fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"></path></svg><span>Preview</span></button></div>
 <div class="catalog-body">
 <h3 class="catalog-title">Emergency 200T Hydraulic Press Recovery</h3>
 <p class="catalog-desc">Immediate 3-hour mobilization to repair catastrophic cylinder seal failure and PLC safety interlock faults on a continuous stamping press in Bangalore.</p>
@@ -2344,13 +2345,13 @@ Precision. Quality.<br>
 <!-- ========================================== -->
 <section class="page" id="page-contact">
 <div class="inner-hero inner-hero--contact">
-  <img src="assets/aerospace_machining.jpg" alt="SAN Automation Technical Quotation &amp; Engineering Consultation" class="inner-hero-bg" loading="eager" fetchpriority="high">
+  <img src="/assets/aerospace_machining.jpg" alt="SAN Automation Technical Quotation &amp; Engineering Consultation" class="inner-hero-bg" loading="eager" fetchpriority="high">
   <div class="inner-hero-overlay"></div>
   <div class="inner-hero-grid"></div>
   <div class="inner-hero-glow"></div>
   <div class="wrap inner-hero-content">
         <div class="breadcrumbs">
-          <a data-page="home">Home</a> <span>/</span> <span>Contact Us</span>
+          <a href="/" data-page="home">Home</a> <span>/</span> <span>Contact Us</span>
         </div>
         <div class="inner-hero-badge">
           <span class="inner-hero-dot"></span>
@@ -2659,7 +2660,7 @@ Precision. Quality.<br>
   </a>
 
   <!-- 3. Let's Talk Consultation / RFQ -->
-  <a href="#contact" class="msd-btn msd-btn--talk" data-page="contact" data-scroll="rfq-form" id="msd-talk-btn" aria-label="Let's Talk - Request Technical Consultation">
+  <a href="/contact/" class="msd-btn msd-btn--talk" data-page="contact" data-scroll="rfq-form" id="msd-talk-btn" aria-label="Let's Talk - Request Technical Consultation">
     <div class="msd-icon-wrap">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
@@ -2688,7 +2689,7 @@ Precision. Quality.<br>
         <!-- Top Row: Original Logo & Live Status Beacon -->
         <div class="fcb-top-row">
           <div class="fcb-logo-wrap">
-            <img src="assets/logo-transparent.png" alt="SAN Automation &amp; Precision Engineering" class="fcb-brand-logo">
+            <img src="/assets/logo-transparent.png" alt="SAN Automation &amp; Precision Engineering" class="fcb-brand-logo">
           </div>
           <div class="fcb-live-badge" title="Live Plant &amp; Engineering Support">
             <span class="fcb-pulse-dot"></span>
@@ -2729,12 +2730,12 @@ Precision. Quality.<br>
     <div class="footer-col-nav">
       <div class="footer-group-title">Pages</div>
       <ul class="footer-list">
-        <li><a data-page="home">Home</a></li>
-        <li><a data-page="about">About Us</a></li>
-        <li><a data-page="products">Products</a></li>
-        <li><a data-page="services">Services</a></li>
-        <li><a data-page="projects">Projects</a></li>
-        <li><a data-page="contact">Contact &amp; RFQ</a></li>
+        <li><a href="/" data-page="home">Home</a></li>
+        <li><a href="/about/" data-page="about">About Us</a></li>
+        <li><a href="/products/" data-page="products">Products</a></li>
+        <li><a href="/services/" data-page="services">Services</a></li>
+        <li><a href="/projects/" data-page="projects">Projects</a></li>
+        <li><a href="/contact/" data-page="contact">Contact &amp; RFQ</a></li>
         <li><a href="#privacy" data-legal="privacy">Privacy Policy</a></li>
         <li><a href="#terms" data-legal="terms">Terms &amp; Conditions</a></li>
       </ul>
@@ -2807,7 +2808,7 @@ Precision. Quality.<br>
   <div class="pillar-modal-dialog">
     <!-- Hero Header with Photo & Badges -->
     <div class="pillar-modal-hero">
-      <img src="assets/robotic_welding.jpg" alt="Engineering Pillar" id="pm-img" class="pillar-modal-img">
+      <img src="/assets/robotic_welding.jpg" alt="Engineering Pillar" id="pm-img" class="pillar-modal-img">
       <div class="pillar-modal-hero-overlay"></div>
       <button type="button" class="pillar-modal-close" id="pm-close-btn" aria-label="Close dialog">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -2847,7 +2848,7 @@ Precision. Quality.<br>
 <div class="image-modal-dialog">
 <button aria-label="Close Preview" class="image-modal-close" id="modal-close-btn" type="button">×</button>
 <div class="image-modal-media">
-<img alt="Engineering System Preview" id="modal-preview-img" src="assets/peenya_workshop.jpg"/>
+<img alt="Engineering System Preview" id="modal-preview-img" src="/assets/peenya_workshop.jpg"/>
 </div>
 <div class="image-modal-info">
 <div class="image-modal-meta">
@@ -3178,6 +3179,6 @@ Precision. Quality.<br>
 </button>
 </nav>
 <!-- Core Application Logic -->
-<script src="js/main.js" defer></script>
+<script src="/js/main.js" defer></script>
 </body>
 </html>
