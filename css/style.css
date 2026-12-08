@@ -8713,12 +8713,29 @@ html, body {
   color: #047857;
 }
 
+.cookie-status-badge.disabled {
+  background: #F1F5F9;
+  color: #64748B;
+}
+
+.cookie-table code,
+.cci-desc code {
+  font-family: var(--font-mono, monospace);
+  font-size: 11.5px;
+  background: #F1F5F9;
+  color: #0F172A;
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 2px;
+}
+
 /* Cookie Interactive Controls */
 .cookie-controls-list {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  margin: 18px 0;
+  gap: 12px;
+  margin: 16px 0;
 }
 
 .cookie-control-item {
@@ -8736,11 +8753,42 @@ html, body {
   flex: 1;
 }
 
+.cci-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
 .cci-title {
   font-weight: 700;
   color: #0F172A;
   font-size: 14px;
-  margin-bottom: 2px;
+}
+
+.cci-state-pill {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.cci-state-pill--locked {
+  background: #E0F2FE;
+  color: #0369A1;
+}
+
+.cci-state-pill--on {
+  background: #DCFCE7;
+  color: #15803D;
+}
+
+.cci-state-pill--off {
+  background: #E2E8F0;
+  color: #475569;
 }
 
 .cci-desc {
@@ -8757,9 +8805,18 @@ html, body {
 }
 
 .cci-toggle input {
+  position: absolute;
+  inset: 0;
   opacity: 0;
-  width: 0;
-  height: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.cci-toggle input:disabled {
+  cursor: not-allowed;
 }
 
 .cci-slider {
@@ -8781,6 +8838,7 @@ html, body {
   background: #FFFFFF;
   border-radius: 50%;
   transition: 0.25s ease;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
 }
 
 .cci-toggle input:checked + .cci-slider {
@@ -8791,6 +8849,11 @@ html, body {
   transform: translateX(20px);
 }
 
+.cci-toggle input:focus-visible + .cci-slider {
+  outline: 2px solid #0284C7;
+  outline-offset: 2px;
+}
+
 .cci-slider.locked {
   background: #074C8A !important;
   opacity: 0.7;
@@ -8799,8 +8862,57 @@ html, body {
 
 .cookie-save-row {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
   margin-top: 20px;
+  padding-bottom: 4px;
+}
+
+/* Interactive Map Privacy Gate */
+.cmp-map-blocked {
+  height: 260px;
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 12px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  box-sizing: border-box;
+}
+
+.cmp-map-blocked-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #E0F2FE;
+  color: #0284C7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cmp-map-blocked-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #0F172A;
+}
+
+.cmp-map-blocked-desc {
+  font-size: 12.5px;
+  color: #64748B;
+  max-width: 360px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.cmp-map-blocked-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
 }
 
 .legal-modal-footer {

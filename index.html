@@ -2578,8 +2578,19 @@ Precision. Quality.<br>
           </a>
         </div>
 
-        <div class="cmp-map-wrap">
-          <iframe title="SAN Automation Location Map" width="100%" height="260" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=%2354,+2nd+Cross+Road,+Green+Nest+Residency+Layout,+Hulimangala+Road,+Bangalore+560105&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+        <div class="cmp-map-wrap" id="contact-map-wrap">
+          <iframe id="contact-map-iframe" title="SAN Automation Location Map" width="100%" height="260" style="border:0;" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=%2354,+2nd+Cross+Road,+Green+Nest+Residency+Layout,+Hulimangala+Road,+Bangalore+560105&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed" src="https://maps.google.com/maps?q=%2354,+2nd+Cross+Road,+Green+Nest+Residency+Layout,+Hulimangala+Road,+Bangalore+560105&amp;t=&amp;z=15&amp;ie=UTF8&amp;iwloc=&amp;output=embed"></iframe>
+          <div class="cmp-map-blocked" id="contact-map-blocked" style="display:none;">
+            <div class="cmp-map-blocked-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            </div>
+            <div class="cmp-map-blocked-title">Interactive Map Paused</div>
+            <p class="cmp-map-blocked-desc">Google Maps embeds are disabled in your cookie preferences. Enable third-party map integration to load the interactive plant map.</p>
+            <div class="cmp-map-blocked-actions">
+              <button type="button" class="btn btn-rust btn-sm" id="enable-map-consent-btn">Enable Map</button>
+              <button type="button" class="btn btn--outline btn-sm" data-legal="cookies">Cookie Settings</button>
+            </div>
+          </div>
         </div>
 
         <!-- On-Site Engineering Assessment Box -->
@@ -2724,8 +2735,8 @@ Precision. Quality.<br>
         <li><a data-page="services">Services</a></li>
         <li><a data-page="projects">Projects</a></li>
         <li><a data-page="contact">Contact &amp; RFQ</a></li>
-        <li><a data-page="about">Privacy Policy</a></li>
-        <li><a data-page="about">Terms &amp; Conditions</a></li>
+        <li><a href="#privacy" data-legal="privacy">Privacy Policy</a></li>
+        <li><a href="#terms" data-legal="terms">Terms &amp; Conditions</a></li>
       </ul>
     </div>
 
@@ -3000,42 +3011,48 @@ Precision. Quality.<br>
       <!-- 3. COOKIES & TELEMETRY PANE -->
       <div class="legal-pane" id="pane-cookies" role="tabpanel" style="display:none;">
         <div class="legal-lead-card">
-          <div class="llc-badge">TRANSPARENT TECHNICAL TELEMETRY</div>
+          <div class="llc-badge">DPDP ACT 2023 &amp; PRIVACY-FIRST STORAGE</div>
           <p>
-            SAN Automation uses essential technical telemetry and session cookies to ensure rapid page delivery, secure RFQ draft persistence, and seamless high-resolution blueprint previewing across mobile devices and shop-floor terminals.
+            SAN Automation uses strictly necessary first-party cookies to remember your consent choices and keep RFQ navigation reliable. Optional cookies for quote draft saving and the interactive Google Map on our Contact page are only active with your permission. We do <strong>not</strong> run ad trackers or cross-site surveillance pixels.
           </p>
         </div>
 
         <div class="legal-section">
-          <h3 class="legal-sec-title">Cookie Classification &amp; Purpose</h3>
+          <h3 class="legal-sec-title">Active Cookie &amp; Storage Inventory</h3>
           <div class="cookie-table-wrap">
             <table class="cookie-table">
               <thead>
                 <tr>
-                  <th>Category</th>
-                  <th>Technical Function</th>
-                  <th>Duration</th>
+                  <th>Cookie / Key</th>
+                  <th>Provider &amp; Purpose</th>
+                  <th>Expiry</th>
                   <th>Status</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Essential Telemetry</strong></td>
-                  <td>Maintains RFQ form state, single-page navigation routing, and CSRF transmission security.</td>
-                  <td>Session / 30 Days</td>
-                  <td><span class="cookie-status-badge required">Mandatory</span></td>
+                  <td><code>san_consent</code><br><code>san_cookie_prefs</code></td>
+                  <td><strong>SAN Automation (1st Party)</strong> — Saves your consent selection, routing state, and active session security.</td>
+                  <td>180 Days</td>
+                  <td><span class="cookie-status-badge required">Always Active</span></td>
                 </tr>
                 <tr>
-                  <td><strong>CAD Asset Pre-caching</strong></td>
-                  <td>Accelerates rendering of high-resolution machine photography and technical specs.</td>
+                  <td><code>san_rfq_draft</code></td>
+                  <td><strong>SAN Automation (1st Party)</strong> — Preserves your in-progress RFQ quote details and machine selection across reloads.</td>
+                  <td>30 Days</td>
+                  <td><span class="cookie-status-badge optional" id="ck-status-preferences">Enabled</span></td>
+                </tr>
+                <tr>
+                  <td><code>san_ui_cache</code></td>
+                  <td><strong>SAN Automation / Google Fonts</strong> — Speeds up repeat page rendering for technical specs, typography, and catalog previews.</td>
                   <td>7 Days</td>
-                  <td><span class="cookie-status-badge optional">Optimized</span></td>
+                  <td><span class="cookie-status-badge optional" id="ck-status-performance">Enabled</span></td>
                 </tr>
                 <tr>
-                  <td><strong>Third-Party Handlers</strong></td>
-                  <td>Powers interactive Google Maps plant routing and direct WhatsApp Business API dispatches.</td>
+                  <td><code>Google Maps Embed</code></td>
+                  <td><strong>Google LLC (3rd Party)</strong> — Renders the interactive Electronic City Phase 1 plant locator map on the Contact page.</td>
                   <td>Session</td>
-                  <td><span class="cookie-status-badge optional">Active</span></td>
+                  <td><span class="cookie-status-badge optional" id="ck-status-integration">Enabled</span></td>
                 </tr>
               </tbody>
             </table>
@@ -3043,41 +3060,64 @@ Precision. Quality.<br>
         </div>
 
         <div class="legal-section">
-          <h3 class="legal-sec-title">Manage Your Telemetry Preferences</h3>
+          <h3 class="legal-sec-title">Manage Your Cookie Preferences</h3>
           <p>
-            Configure your technical cookie preferences below. Essential cookies cannot be deactivated as they are required for commercial quotation security.
+            Adjust each category below. Disabling an optional category immediately removes its stored browser cookies/drafts and pauses third-party embeds.
           </p>
 
           <div class="cookie-controls-list">
             <div class="cookie-control-item">
               <div class="cci-info">
-                <div class="cci-title">Essential Technical Cookies</div>
-                <div class="cci-desc">Required for RFQ dispatch, CSRF protection, and responsive viewport stability.</div>
+                <div class="cci-title-row">
+                  <span class="cci-title">Strictly Necessary Cookies</span>
+                  <span class="cci-state-pill cci-state-pill--locked">Always On</span>
+                </div>
+                <div class="cci-desc">Stores your consent choices (<code>san_consent</code>, <code>san_cookie_prefs</code>) and powers SPA page routing. Cannot be disabled.</div>
               </div>
               <div class="cci-toggle">
-                <input type="checkbox" id="ck-essential" checked disabled>
+                <input type="checkbox" id="ck-essential" checked disabled aria-label="Strictly Necessary Cookies">
                 <label for="ck-essential" class="cci-slider locked" title="Essential cookies cannot be disabled"></label>
               </div>
             </div>
 
             <div class="cookie-control-item">
               <div class="cci-info">
-                <div class="cci-title">Performance &amp; Asset Caching</div>
-                <div class="cci-desc">Enables local caching of machine catalog images, engineering blueprints, and fonts.</div>
+                <div class="cci-title-row">
+                  <span class="cci-title">Quote Draft &amp; Filter Preferences</span>
+                  <span class="cci-state-pill cci-state-pill--on" id="ck-pill-preferences">Enabled</span>
+                </div>
+                <div class="cci-desc">Remembers your half-filled RFQ form fields and selected machine category (<code>san_rfq_draft</code>) so you never lose progress.</div>
               </div>
               <div class="cci-toggle">
-                <input type="checkbox" id="ck-performance" checked>
+                <input type="checkbox" id="ck-preferences" checked aria-label="Quote Draft and Filter Preferences">
+                <label for="ck-preferences" class="cci-slider"></label>
+              </div>
+            </div>
+
+            <div class="cookie-control-item">
+              <div class="cci-info">
+                <div class="cci-title-row">
+                  <span class="cci-title">Performance &amp; Asset Caching</span>
+                  <span class="cci-state-pill cci-state-pill--on" id="ck-pill-performance">Enabled</span>
+                </div>
+                <div class="cci-desc">Enables local browser caching (<code>san_ui_cache</code>) of machinery photography, catalog previews, and typography.</div>
+              </div>
+              <div class="cci-toggle">
+                <input type="checkbox" id="ck-performance" checked aria-label="Performance and Asset Caching">
                 <label for="ck-performance" class="cci-slider"></label>
               </div>
             </div>
 
             <div class="cookie-control-item">
               <div class="cci-info">
-                <div class="cci-title">Interactive Map &amp; Desk Integration</div>
-                <div class="cci-desc">Stores user location markers for Google Maps directions and WhatsApp RFQ pre-fill state.</div>
+                <div class="cci-title-row">
+                  <span class="cci-title">Interactive Google Map &amp; WhatsApp Desk</span>
+                  <span class="cci-state-pill cci-state-pill--on" id="ck-pill-integration">Enabled</span>
+                </div>
+                <div class="cci-desc">Loads the embedded Google Maps plant directions iframe and pre-filled WhatsApp RFQ routing.</div>
               </div>
               <div class="cci-toggle">
-                <input type="checkbox" id="ck-integration" checked>
+                <input type="checkbox" id="ck-integration" checked aria-label="Interactive Google Map and WhatsApp Desk">
                 <label for="ck-integration" class="cci-slider"></label>
               </div>
             </div>
@@ -3085,7 +3125,8 @@ Precision. Quality.<br>
 
           <div class="cookie-save-row">
             <button type="button" class="btn btn-rust" id="cookie-save-prefs">Save Preferences</button>
-            <button type="button" class="btn btn--outline" id="cookie-accept-all-modal">Accept All Telemetry</button>
+            <button type="button" class="btn btn--outline" id="cookie-accept-all-modal">Accept All</button>
+            <button type="button" class="btn btn--outline" id="cookie-essential-only-modal">Essential Only</button>
           </div>
         </div>
       </div>

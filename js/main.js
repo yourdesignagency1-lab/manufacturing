@@ -62,11 +62,23 @@
     }, 60);
   }
 
+  var legalHashes = ['privacy', 'terms', 'cookies'];
   var initialHash = location.hash.replace('#', '') || 'home';
-  showPage(initialHash, false);
+  if (legalHashes.indexOf(initialHash) !== -1) {
+    showPage('home', false);
+  } else {
+    showPage(initialHash, false);
+  }
 
   window.addEventListener('popstate', function(e){
-    var target = (e.state && e.state.page) || location.hash.replace('#', '') || 'home';
+    var hashVal = location.hash.replace('#', '');
+    if (legalHashes.indexOf(hashVal) !== -1) {
+      if (typeof window.__openLegalModal === 'function') {
+        window.__openLegalModal(hashVal);
+      }
+      return;
+    }
+    var target = (e.state && e.state.page) || hashVal || 'home';
     showPage(target, false);
   });
 
@@ -1512,6 +1524,7 @@
   }
 
   // ====================================================
+  // ====================================================
   // Industrial Legal Governance & Cookie Consent Engine
   // ====================================================
   function initLegalGovernanceAndCookies() {
@@ -1524,6 +1537,182 @@
     var closeBtn = document.getElementById('legal-modal-close');
     var dismissBtn = document.getElementById('legal-modal-dismiss');
     var backdrop = document.getElementById('legal-modal-backdrop');
+
+    var ckPrefEl = document.getElementById('ck-preferences');
+    var ckPerfEl = document.getElementById('ck-performance');
+    var ckIntegEl = document.getElementById('ck-integration');
+
+    // First-party cookie helpers (writes real browser cookies + localStorage mirror)
+    function setBrowserCookie(name, value, days) {
+      try {
+        var expires = '';
+        if (typeof days === 'number') {
+          var d = new Date();
+          d.setTime(d.getTime() + (days * 86400000));
+          expires = '; expires=' + d.toUTCString();
+        }
+        var secureAttr = location.protocol === 'https:' ? '; Secure' : '';
+        document.cookie = name + '=' + encodeURIComponent(value) + expires + '; path=/; SameSite=Lax' + secureAttr;
+      } catch (e) {}
+    }
+
+    function deleteBrowserCookie(name) {
+      try {
+        document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax';
+      } catch (e) {}
+    }
+
+    function getDefaultPrefs() {
+      return { essential: true, preferences: true, performance: true, integration: true };
+    }
+
+    function loadStoredPrefs() {
+      var raw = localStorage.getItem('san_cookie_prefs');
+      if (!raw) return getDefaultPrefs();
+      try {
+        var parsed = JSON.parse(raw);
+        return {
+          essential: true,
+          preferences: parsed.preferences !== undefined ? !!parsed.preferences : true,
+          performance: parsed.performance !== undefined ? !!parsed.performance : true,
+          integration: parsed.integration !== undefined ? !!parsed.integration : true
+        };
+      } catch (e) {
+        return getDefaultPrefs();
+      }
+    }
+
+    function syncBadgesUI(prefs) {
+      var map = [
+        { key: 'preferences', badgeId: 'ck-status-preferences', pillId: 'ck-pill-preferences' },
+        { key: 'performance', badgeId: 'ck-status-performance', pillId: 'ck-pill-performance' },
+        { key: 'integration', badgeId: 'ck-status-integration', pillId: 'ck-pill-integration' }
+      ];
+      map.forEach(function(item) {
+        var enabled = !!prefs[item.key];
+        var badge = document.getElementById(item.badgeId);
+        if (badge) {
+          badge.textContent = enabled ? 'Enabled' : 'Disabled';
+          badge.classList.toggle('optional', enabled);
+          badge.classList.toggle('disabled', !enabled);
+        }
+        var pill = document.getElementById(item.pillId);
+        if (pill) {
+          pill.textContent = enabled ? 'Enabled' : 'Disabled';
+          pill.classList.toggle('cci-state-pill--on', enabled);
+          pill.classList.toggle('cci-state-pill--off', !enabled);
+        }
+      });
+    }
+
+    function syncTogglesUI(prefs) {
+      if (ckPrefEl) ckPrefEl.checked = !!prefs.preferences;
+      if (ckPerfEl) ckPerfEl.checked = !!prefs.performance;
+      if (ckIntegEl) ckIntegEl.checked = !!prefs.integration;
+      syncBadgesUI(prefs);
+    }
+
+    // Enforce interactive map privacy gate on Contact page
+    function applyMapConsent(allowIntegration) {
+      var iframe = document.getElementById('contact-map-iframe');
+      var blocked = document.getElementById('contact-map-blocked');
+      if (!iframe || !blocked) return;
+      var dataSrc = iframe.getAttribute('data-src') || iframe.getAttribute('src');
+      if (allowIntegration) {
+        if (dataSrc && iframe.getAttribute('src') !== dataSrc) {
+          iframe.setAttribute('src', dataSrc);
+        }
+        iframe.style.display = 'block';
+        blocked.style.display = 'none';
+      } else {
+        iframe.removeAttribute('src');
+        iframe.style.display = 'none';
+        blocked.style.display = 'flex';
+      }
+    }
+
+    // Enforce RFQ draft memory (`san_rfq_draft`)
+    var rfqFieldIds = ['rfq-name', 'rfq-company', 'rfq-email', 'rfq-phone', 'rfq-item', 'rfq-urgency', 'rfq-msg'];
+    function clearRfqDraft() {
+      localStorage.removeItem('san_rfq_draft');
+      deleteBrowserCookie('san_rfq_draft');
+    }
+
+    function saveRfqDraft() {
+      var prefs = loadStoredPrefs();
+      if (!prefs.preferences) return;
+      var draft = {};
+      var hasContent = false;
+      rfqFieldIds.forEach(function(id) {
+        var el = document.getElementById(id);
+        if (el && el.value) {
+          draft[id] = el.value;
+          hasContent = true;
+        }
+      });
+      if (hasContent) {
+        var serialized = JSON.stringify(draft);
+        localStorage.setItem('san_rfq_draft', serialized);
+        setBrowserCookie('san_rfq_draft', 'active', 30);
+      } else {
+        clearRfqDraft();
+      }
+    }
+
+    function restoreRfqDraft() {
+      var prefs = loadStoredPrefs();
+      if (!prefs.preferences) return;
+      var raw = localStorage.getItem('san_rfq_draft');
+      if (!raw) return;
+      try {
+        var draft = JSON.parse(raw);
+        rfqFieldIds.forEach(function(id) {
+          var el = document.getElementById(id);
+          if (el && draft[id] && !el.value) {
+            el.value = draft[id];
+            if (el.tagName === 'SELECT') {
+              el.dispatchEvent(new Event('change'));
+            }
+          }
+        });
+      } catch (e) {}
+    }
+
+    rfqFieldIds.forEach(function(id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', saveRfqDraft);
+        el.addEventListener('change', saveRfqDraft);
+      }
+    });
+
+    function applyPreferences(statusLabel, prefs, silent) {
+      localStorage.setItem('san_cookie_consent', statusLabel);
+      localStorage.setItem('san_cookie_prefs', JSON.stringify(prefs));
+      setBrowserCookie('san_consent', statusLabel, 180);
+      setBrowserCookie('san_cookie_prefs', JSON.stringify(prefs), 180);
+
+      if (prefs.performance) {
+        setBrowserCookie('san_ui_cache', 'enabled', 7);
+        localStorage.setItem('san_ui_cache', 'enabled');
+      } else {
+        deleteBrowserCookie('san_ui_cache');
+        localStorage.removeItem('san_ui_cache');
+      }
+
+      if (prefs.preferences) {
+        saveRfqDraft();
+      } else {
+        clearRfqDraft();
+      }
+
+      applyMapConsent(!!prefs.integration);
+      syncTogglesUI(prefs);
+
+      if (!silent && typeof showToast === 'function') {
+        showToast('Cookie & privacy preferences saved.');
+      }
+    }
 
     function switchLegalTab(tabName) {
       tabs.forEach(function(btn){
@@ -1538,18 +1727,8 @@
         pane.style.display = isTarget ? 'block' : 'none';
       });
 
-      // If switching to cookies, sync stored preferences to toggles
       if (tabName === 'cookies') {
-        var raw = localStorage.getItem('san_cookie_prefs');
-        if (raw) {
-          try {
-            var prefs = JSON.parse(raw);
-            var ckPerf = document.getElementById('ck-performance');
-            var ckInteg = document.getElementById('ck-integration');
-            if (ckPerf) ckPerf.checked = !!prefs.performance;
-            if (ckInteg) ckInteg.checked = !!prefs.integration;
-          } catch(e) {}
-        }
+        syncTogglesUI(loadStoredPrefs());
       }
     }
 
@@ -1558,11 +1737,29 @@
       modal.style.display = 'flex';
       document.body.style.overflow = 'hidden';
     }
+    window.__openLegalModal = openLegalModal;
 
     function closeLegalModal() {
       modal.style.display = 'none';
       document.body.style.overflow = '';
+      var currentHash = location.hash.replace('#', '');
+      if (currentHash === 'privacy' || currentHash === 'terms' || currentHash === 'cookies') {
+        history.replaceState({ page: 'home' }, '', '#home');
+      }
     }
+
+    // Live badge preview while toggling inside Settings modal
+    [ckPrefEl, ckPerfEl, ckIntegEl].forEach(function(el) {
+      if (!el) return;
+      el.addEventListener('change', function() {
+        syncBadgesUI({
+          essential: true,
+          preferences: ckPrefEl ? ckPrefEl.checked : true,
+          performance: ckPerfEl ? ckPerfEl.checked : true,
+          integration: ckIntegEl ? ckIntegEl.checked : true
+        });
+      });
+    });
 
     // Tab buttons click
     tabs.forEach(function(btn){
@@ -1578,6 +1775,10 @@
       if (!trigger) return;
       e.preventDefault();
       var tab = trigger.getAttribute('data-legal') || 'privacy';
+      var siteNav = document.getElementById('site-nav');
+      var menuBtn = document.getElementById('menu-toggle');
+      if (siteNav) siteNav.classList.remove('open');
+      if (menuBtn) menuBtn.classList.remove('open');
       openLegalModal(tab);
     });
 
@@ -1604,6 +1805,11 @@
     }
 
     var consentStatus = localStorage.getItem('san_cookie_consent');
+    var initialPrefs = loadStoredPrefs();
+    applyMapConsent(!!initialPrefs.integration);
+    syncTogglesUI(initialPrefs);
+    restoreRfqDraft();
+
     if (!consentStatus && banner) {
       setTimeout(function(){
         banner.style.display = 'block';
@@ -1613,8 +1819,7 @@
     var btnAcceptAll = document.getElementById('cb-accept-all');
     if (btnAcceptAll) {
       btnAcceptAll.addEventListener('click', function(){
-        localStorage.setItem('san_cookie_consent', 'accepted');
-        localStorage.setItem('san_cookie_prefs', JSON.stringify({ essential: true, performance: true, integration: true }));
+        applyPreferences('accepted', { essential: true, preferences: true, performance: true, integration: true }, false);
         hideCookieBanner();
       });
     }
@@ -1622,8 +1827,7 @@
     var btnEssentialOnly = document.getElementById('cb-essential-only');
     if (btnEssentialOnly) {
       btnEssentialOnly.addEventListener('click', function(){
-        localStorage.setItem('san_cookie_consent', 'essential');
-        localStorage.setItem('san_cookie_prefs', JSON.stringify({ essential: true, performance: false, integration: false }));
+        applyPreferences('essential', { essential: true, preferences: false, performance: false, integration: false }, false);
         hideCookieBanner();
       });
     }
@@ -1631,8 +1835,19 @@
     var btnQuickClose = document.getElementById('cb-quick-close');
     if (btnQuickClose) {
       btnQuickClose.addEventListener('click', function(){
-        localStorage.setItem('san_cookie_consent', 'essential');
-        localStorage.setItem('san_cookie_prefs', JSON.stringify({ essential: true, performance: false, integration: false }));
+        applyPreferences('essential', { essential: true, preferences: false, performance: false, integration: false }, true);
+        hideCookieBanner();
+      });
+    }
+
+    // 1-click Enable Map button inside the blocked map card
+    var btnEnableMap = document.getElementById('enable-map-consent-btn');
+    if (btnEnableMap) {
+      btnEnableMap.addEventListener('click', function(){
+        var updated = loadStoredPrefs();
+        updated.integration = true;
+        var allOn = updated.preferences && updated.performance && updated.integration;
+        applyPreferences(allOn ? 'accepted' : 'custom', updated, false);
         hideCookieBanner();
       });
     }
@@ -1641,12 +1856,11 @@
     var btnSavePrefs = document.getElementById('cookie-save-prefs');
     if (btnSavePrefs) {
       btnSavePrefs.addEventListener('click', function(){
-        var ckPerf = document.getElementById('ck-performance');
-        var ckInteg = document.getElementById('ck-integration');
-        var perf = ckPerf ? ckPerf.checked : true;
-        var integ = ckInteg ? ckInteg.checked : true;
-        localStorage.setItem('san_cookie_consent', (perf && integ) ? 'accepted' : 'custom');
-        localStorage.setItem('san_cookie_prefs', JSON.stringify({ essential: true, performance: perf, integration: integ }));
+        var pPref = ckPrefEl ? ckPrefEl.checked : true;
+        var pPerf = ckPerfEl ? ckPerfEl.checked : true;
+        var pInteg = ckIntegEl ? ckIntegEl.checked : true;
+        var label = (pPref && pPerf && pInteg) ? 'accepted' : ((!pPref && !pPerf && !pInteg) ? 'essential' : 'custom');
+        applyPreferences(label, { essential: true, preferences: pPref, performance: pPerf, integration: pInteg }, false);
         hideCookieBanner();
         closeLegalModal();
       });
@@ -1655,15 +1869,25 @@
     var btnAcceptAllModal = document.getElementById('cookie-accept-all-modal');
     if (btnAcceptAllModal) {
       btnAcceptAllModal.addEventListener('click', function(){
-        var ckPerf = document.getElementById('ck-performance');
-        var ckInteg = document.getElementById('ck-integration');
-        if (ckPerf) ckPerf.checked = true;
-        if (ckInteg) ckInteg.checked = true;
-        localStorage.setItem('san_cookie_consent', 'accepted');
-        localStorage.setItem('san_cookie_prefs', JSON.stringify({ essential: true, performance: true, integration: true }));
+        applyPreferences('accepted', { essential: true, preferences: true, performance: true, integration: true }, false);
         hideCookieBanner();
         closeLegalModal();
       });
+    }
+
+    var btnEssentialOnlyModal = document.getElementById('cookie-essential-only-modal');
+    if (btnEssentialOnlyModal) {
+      btnEssentialOnlyModal.addEventListener('click', function(){
+        applyPreferences('essential', { essential: true, preferences: false, performance: false, integration: false }, false);
+        hideCookieBanner();
+        closeLegalModal();
+      });
+    }
+
+    // If page loaded directly on #privacy, #terms, or #cookies, open that tab immediately
+    var startupHash = location.hash.replace('#', '');
+    if (startupHash === 'privacy' || startupHash === 'terms' || startupHash === 'cookies') {
+      openLegalModal(startupHash);
     }
   }
 
